@@ -1,0 +1,3292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevVault Webs — Repositorio Privado de Maquetaciones</title>
+  <!-- Fuentes Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       VARIABLES Y SISTEMA DE DISEÑO (DARK DEVELOPER THEME)
+       ========================================================= */
+    :root {
+      --bg-base: #030712;
+      --bg-surface: #0f172a;
+      --bg-surface-elevated: #1e293b;
+      --bg-input: #020617;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(148, 163, 184, 0.3);
+      --border-focus: #6366f1;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-indigo: #6366f1;
+      --accent-indigo-hover: #4f46e5;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-cyan: #06b6d4;
+      --accent-violet: #8b5cf6;
+      --accent-rose: #f43f5e;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+
+      --shadow-lg: 0 14px 34px -6px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 8px 24px -4px rgba(99, 102, 241, 0.3);
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       COMPONENTES Y BOTONES
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      box-shadow: var(--shadow-glow);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-indigo-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-surface-elevated);
+      border-color: var(--border-hover);
+    }
+
+    .btn-emerald {
+      background: #059669;
+      color: #ffffff;
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--accent-emerald);
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .btn-amber:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.26);
+    }
+
+    .btn-danger {
+      background: #e11d48;
+      color: #ffffff;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--accent-rose);
+    }
+
+    .btn-google {
+      width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 11px 16px;
+    }
+    .btn-google:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition);
+    }
+    .btn-icon:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface-elevated);
+      border-color: var(--border-hover);
+    }
+    .btn-icon.danger:hover {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+    .input-field:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    /* Badges de las 3 categorías exactas */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid transparent;
+      backdrop-filter: blur(8px);
+    }
+    .badge-premium {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.34);
+    }
+    .badge-clon {
+      background: rgba(6, 182, 212, 0.15);
+      color: #67e8f9;
+      border-color: rgba(6, 182, 212, 0.34);
+    }
+    .badge-diseno {
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border-color: rgba(139, 92, 246, 0.34);
+    }
+
+    /* =========================================================
+       PANTALLAS CENTRADAS (LOGIN Y ASISTENTE DE DESPLIEGUE)
+       ========================================================= */
+    .center-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-orb.top-left {
+      top: -130px;
+      left: -130px;
+      background: rgba(99, 102, 241, 0.16);
+    }
+    .glow-orb.bottom-right {
+      bottom: -130px;
+      right: -130px;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .login-layout {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .login-layout.with-assistant {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .login-layout.with-assistant .auth-card {
+      max-width: 100%;
+    }
+
+    .assistant-card {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.96));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 14px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(99, 102, 241, 0.22);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #a5b4fc;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-emerald));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.25);
+    }
+
+    .mode-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mode-pill.cloud {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .mode-pill.local {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .info-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.76rem;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+    .info-banner.emerald {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #a7f3d0;
+    }
+    .info-banner.neutral {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+    }
+    .info-banner.error {
+      background: rgba(244, 63, 94, 0.13);
+      border: 1px solid rgba(244, 63, 94, 0.36);
+      color: #fecdd3;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      color: var(--text-muted);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .segmented-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+    .segmented-switch button {
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    .segmented-switch button.active {
+      background: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       CABECERA PRINCIPAL DEL REPOSITORIO
+       ========================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(3, 7, 18, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-title-row h1 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-subtitle {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .count-chip {
+      font-size: 0.69rem;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.22);
+      color: #a5b4fc;
+    }
+
+    .user-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border-subtle);
+    }
+    .user-meta-text {
+      text-align: right;
+    }
+    .user-meta-email {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      max-width: 175px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .user-meta-role {
+      display: block;
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #34d399;
+    }
+
+    /* =========================================================
+       TARJETAS DE DIVISIONES Y BARRA DE FILTROS
+       ========================================================= */
+    .main-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .division-card {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .division-card:hover {
+      background: var(--bg-surface);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+    .division-card.active {
+      background: var(--bg-surface);
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.5), var(--shadow-lg);
+    }
+
+    .division-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .division-card[data-cat="premium_now"]::before {
+      background: radial-gradient(circle at top left, rgba(245, 158, 11, 0.36), transparent 70%);
+    }
+    .division-card[data-cat="clonaciones"]::before {
+      background: radial-gradient(circle at top left, rgba(6, 182, 212, 0.36), transparent 70%);
+    }
+    .division-card[data-cat="diseno"]::before {
+      background: radial-gradient(circle at top left, rgba(139, 92, 246, 0.36), transparent 70%);
+    }
+
+    .division-desc {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .division-number {
+      text-align: right;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    .division-number strong {
+      display: block;
+      font-size: 1.75rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+    .division-number span {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .toolbar-panel {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 24px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tabs-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(2, 6, 23, 0.6);
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(30, 41, 59, 0.75);
+    }
+    .tab-btn.active {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      box-shadow: var(--shadow-glow);
+    }
+    .tab-count {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--text-secondary);
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .fav-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    .fav-filter-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: #fcd34d;
+    }
+
+    .toolbar-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      min-width: 230px;
+    }
+    .search-wrapper svg.search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-wrapper input {
+      padding-left: 38px;
+      padding-right: 34px;
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      padding: 4px;
+    }
+    .clear-search-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .view-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sort-select {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+    }
+
+    .results-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .results-text strong {
+      color: #cbd5e1;
+    }
+
+    .view-toggle-box {
+      display: flex;
+      padding: 3px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    .view-toggle-box button {
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+    }
+    .view-toggle-box button.active {
+      background: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       TARJETAS Y LISTA DE PROYECTOS MAQUETADOS
+       ========================================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all var(--transition);
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+    }
+    .project-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-cover {
+      position: relative;
+      height: 176px;
+      background: var(--bg-input);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .project-card:hover .card-cover img {
+      transform: scale(1.04);
+    }
+
+    /* Portada automática estilo navegador en CSS puro */
+    .browser-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .browser-fallback.grad-premium {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.3), rgba(15, 23, 42, 0.96));
+    }
+    .browser-fallback.grad-clon {
+      background: linear-gradient(135deg, rgba(8, 145, 178, 0.3), rgba(15, 23, 42, 0.96));
+    }
+    .browser-fallback.grad-diseno {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(15, 23, 42, 0.96));
+    }
+
+    .browser-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      background: rgba(2, 6, 23, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      max-width: 100%;
+      width: fit-content;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot.r { background: #fb7185; }
+    .dot.y { background: #fbbf24; }
+    .dot.g { background: #34d399; }
+    .browser-domain {
+      font-size: 0.68rem;
+      color: #cbd5e1;
+      margin-left: 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .fallback-title-box strong {
+      display: block;
+      font-size: 1.02rem;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fallback-title-box span {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .cover-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+    }
+    .cover-fav-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    .cover-fav-btn:hover {
+      background: var(--bg-surface);
+      color: #fcd34d;
+    }
+    .cover-fav-btn.is-fav {
+      color: #fbbf24;
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .client-ref {
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-url {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      color: #818cf8;
+      margin-bottom: 10px;
+      max-width: 100%;
+    }
+    .card-url span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .card-url:hover {
+      color: #a5b4fc;
+      text-decoration: underline;
+    }
+
+    .card-notes {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 14px;
+      min-height: 2.3em;
+    }
+    .card-notes.empty {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      margin-bottom: 14px;
+    }
+    .tech-tag {
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.9);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-footer-left,
+    .card-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-preview-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(99, 102, 241, 0.16);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      transition: all var(--transition);
+    }
+    .btn-preview-sm:hover {
+      background: rgba(99, 102, 241, 0.28);
+      color: #ffffff;
+    }
+
+    /* Vista Lista */
+    .projects-list {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .list-row {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background var(--transition);
+    }
+    .list-row:last-child {
+      border-bottom: none;
+    }
+    .list-row:hover {
+      background: rgba(30, 41, 59, 0.45);
+    }
+    .list-row-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .empty-state {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: var(--radius-xl);
+      padding: 48px 24px;
+      text-align: center;
+      max-width: 620px;
+      margin: 24px auto;
+    }
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: #818cf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    /* =========================================================
+       MODALES
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 660px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin: auto;
+    }
+    .modal-box.sm {
+      max-width: 460px;
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-header h2 {
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 22px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .cat-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .cat-option-btn {
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition);
+    }
+    .cat-option-btn.selected {
+      background: rgba(99, 102, 241, 0.18);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px var(--accent-indigo);
+    }
+
+    .selected-tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .editable-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .suggested-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .suggest-chip {
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    .suggest-chip:hover {
+      background: var(--bg-surface-elevated);
+      color: #ffffff;
+    }
+
+    .modal-footer {
+      padding-top: 16px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .whitelist-table {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .whitelist-item {
+      padding: 12px 14px;
+      background: rgba(2, 6, 23, 0.5);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .whitelist-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Visor Responsive Fullscreen */
+    .preview-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.94);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+    }
+    .preview-topbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .viewport-switcher {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    .viewport-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    .viewport-btn.active {
+      background: var(--accent-indigo);
+      color: #ffffff;
+    }
+    .preview-stage {
+      flex: 1;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-top: none;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .iframe-shell {
+      height: 100%;
+      width: 100%;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid #334155;
+      box-shadow: var(--shadow-lg);
+      transition: max-width 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .iframe-shell.vp-desktop { max-width: 100%; }
+    .iframe-shell.vp-tablet  { max-width: 768px; }
+    .iframe-shell.vp-mobile  { max-width: 390px; }
+    .iframe-shell iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 80;
+      max-width: 400px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.24s ease-out;
+    }
+    .toast.success {
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .toast.error {
+      background: rgba(69, 10, 10, 0.96);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .login-layout.with-assistant {
+        grid-template-columns: 1fr;
+      }
+      .user-meta-text {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .divisions-grid,
+      .projects-grid,
+      .form-grid-2,
+      .cat-selector-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-subtitle,
+      .hide-sm {
+        display: none;
+      }
+      .list-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toastBox" class="toast success hidden"></div>
+
+  <!-- INPUT OCULTO PARA IMPORTAR BACKUP JSON -->
+  <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+
+  <!-- =========================================================
+       VISTA 0: CARGA INICIAL
+       ========================================================= -->
+  <section id="loadingView" class="center-screen">
+    <div style="text-align: center;">
+      <div class="brand-logo" style="margin: 0 auto 14px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-secondary);">Inicializando repositorio de maquetaciones...</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VISTA 1: LOGIN + ASISTENTE DE DESPLIEGUE (GITHUB + VERCEL)
+       ========================================================= -->
+  <section id="loginView" class="center-screen hidden">
+    <div class="glow-orb top-left"></div>
+    <div class="glow-orb bottom-right"></div>
+
+    <div id="loginLayoutGrid" class="login-layout">
+      <!-- Tarjeta Principal de Autenticación -->
+      <div class="auth-card">
+        <div class="brand-box">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="brand-logo">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+            </div>
+            <div>
+              <h1 style="font-size: 1.15rem; font-weight: 700;">DevVault Webs</h1>
+              <p style="font-size: 0.74rem; color: var(--text-secondary);">Repositorio Privado de Maquetaciones</p>
+            </div>
+          </div>
+          <span id="loginEngineBadge" class="mode-pill local">Modo Local</span>
+        </div>
+
+        <div id="loginInfoBanner" class="info-banner neutral"></div>
+
+        <!-- Botón Google Auth (Visible en Modo Cloud Firebase) -->
+        <div id="googleAuthArea">
+          <button type="button" id="btnGoogleLogin" class="btn btn-google">
+            <svg width="16" height="16" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            <span>Continuar con Google</span>
+          </button>
+
+          <div class="divider">o con correo y contraseña</div>
+        </div>
+
+        <!-- Conmutador Iniciar Sesión / Registrar Correo Acreditado -->
+        <div id="authTabSwitch" class="segmented-switch">
+          <button type="button" id="tabSignInBtn" class="active">Iniciar Sesión</button>
+          <button type="button" id="tabRegisterBtn">Crear Cuenta Acreditada</button>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="field-label" for="loginEmailInput">Correo electrónico acreditado</label>
+            <input type="email" id="loginEmailInput" class="input-field" placeholder="tucorreo@dominio.com" required />
+          </div>
+
+          <div id="passwordFieldWrap" class="form-group">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <label class="field-label" for="loginPasswordInput" style="margin-bottom: 0;">Contraseña</label>
+              <button type="button" id="btnResetPassword" style="font-size: 0.72rem; color: #818cf8;">
+                ¿Olvidaste tu contraseña?
+              </button>
+            </div>
+            <input type="password" id="loginPasswordInput" class="input-field" placeholder="Mínimo 6 caracteres" />
+          </div>
+
+          <div id="loginErrorBox" class="info-banner error hidden"></div>
+
+          <button type="submit" id="btnSubmitLogin" class="btn btn-primary" style="width: 100%; padding: 11px;">
+            Acceder al Repositorio
+          </button>
+        </form>
+
+        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;">
+          <span class="badge badge-premium">Premium Now</span>
+          <span class="badge badge-clon">Clonaciones</span>
+          <span class="badge badge-diseno">Maquetadas a partir de diseño</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta Asistente de Despliegue (Se oculta automáticamente cuando FIREBASE_CONFIG.apiKey está configurado en el código) -->
+      <aside id="deployAssistantCard" class="assistant-card hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;">
+          <span class="badge badge-diseno">Asistente de Despliegue • GitHub + Vercel</span>
+        </div>
+        <h2 style="font-size: 1.08rem; font-weight: 700; margin-bottom: 6px;">
+          Listo para subir a GitHub y publicar en Vercel
+        </h2>
+        <p style="font-size: 0.79rem; color: var(--text-secondary); line-height: 1.5;">
+          Aún no has pegado tu <code style="color:#a5b4fc;">FIREBASE_CONFIG</code> en la parte superior del código. Por eso la app no lanza ningún error <code style="color:#fda4af;">auth/invalid-api-key</code>.
+        </p>
+
+        <ul class="step-list">
+          <li>
+            <span class="step-num">1</span>
+            <span>Crea un proyecto gratis en <strong>console.firebase.google.com</strong>, activa <strong>Authentication</strong> (Correo/Contraseña y Google) y <strong>Cloud Firestore</strong>.</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span>En Firebase Authentication &rarr; <em>Settings &rarr; Authorized domains</em>, añade tu dominio <code>tu-proyecto.vercel.app</code>.</span>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <span>Pega tus claves en la constante <code>FIREBASE_CONFIG</code> (línea 1 del script en <code>index.html</code>), haz push a GitHub e impórtalo en Vercel.</span>
+          </li>
+        </ul>
+
+        <div style="display: flex; flex-direction: column; gap: 9px;">
+          <button type="button" id="btnQuickLocalDemo" class="btn btn-emerald" style="width: 100%; padding: 10px;">
+            Probar ahora en Modo Demo Local (con ejemplos)
+          </button>
+          <button type="button" id="btnOpenLiveFirebaseSetup" class="btn btn-secondary" style="width: 100%; padding: 10px;">
+            Pegar y probar mi firebaseConfig en vivo
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VISTA 2: REPOSITORIO PRINCIPAL
+       ========================================================= -->
+  <div id="appView" class="hidden">
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <div class="brand-logo" style="width: 38px; height: 38px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div style="min-width: 0;">
+            <div class="header-title-row">
+              <h1>Repositorio de Maquetaciones</h1>
+              <span id="headerStoragePill" class="mode-pill cloud">Firebase Cloud</span>
+            </div>
+            <p class="header-subtitle">Tus desarrollos divididos en Premium Now, Clonaciones y Maquetadas a partir de diseño</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Exportar / Importar Backup JSON -->
+          <button type="button" id="btnExportJson" class="btn btn-secondary" title="Exportar copia de seguridad en JSON">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="hide-sm">Exportar</span>
+          </button>
+
+          <button type="button" id="btnImportJson" class="btn btn-secondary" title="Importar proyectos desde archivo JSON">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="hide-sm">Importar</span>
+          </button>
+
+          <!-- Botón Accesos (Solo visible para Administradores) -->
+          <button type="button" id="btnOpenAccessModal" class="btn btn-secondary" title="Gestionar correos acreditados">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="hide-sm">Accesos</span>
+            <span id="whitelistCountChip" class="count-chip">1</span>
+          </button>
+
+          <!-- Botón Añadir Maquetación -->
+          <button type="button" id="btnOpenNewProject" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Añadir Web</span>
+          </button>
+
+          <div class="user-meta">
+            <div class="user-meta-text">
+              <span id="headerUserEmail" class="user-meta-email"></span>
+              <span id="headerUserRole" class="user-meta-role"></span>
+            </div>
+            <button type="button" id="btnLogoutMain" class="btn-icon danger" title="Cerrar sesión">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- Tarjetas interactivas con contadores de las 3 categorías -->
+      <section id="divisionsContainer" class="divisions-grid"></section>
+
+      <!-- Barra de herramientas: Pestañas + Favoritas + Buscador + Ordenación + Vista -->
+      <section class="toolbar-panel">
+        <div class="toolbar-top">
+          <div id="tabsContainer" class="tabs-list"></div>
+
+          <button type="button" id="btnToggleFavorites" class="fav-filter-btn">
+            <svg id="favFilterStar" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Favoritas</span>
+          </button>
+        </div>
+
+        <div class="toolbar-bottom">
+          <div class="search-wrapper">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" class="input-field" placeholder="Buscar por nombre, cliente, URL, tecnologías (HTML5, Tailwind, WordPress, GSAP...) o notas..." />
+            <button type="button" id="btnClearSearch" class="clear-search-btn hidden" title="Limpiar búsqueda">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div class="view-controls">
+            <select id="sortSelect" class="input-field sort-select" title="Ordenar maquetaciones">
+              <option value="newest">Más recientes</option>
+              <option value="oldest">Más antiguas</option>
+              <option value="az">Nombre (A - Z)</option>
+            </select>
+
+            <span class="results-text"><strong id="resultsCounter">0</strong> web(s)</span>
+
+            <div class="view-toggle-box">
+              <button type="button" id="btnViewGrid" class="active" title="Vista en cuadrícula">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </button>
+              <button type="button" id="btnViewList" title="Vista en lista">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Listado de proyectos -->
+      <section id="projectsSection"></section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: AÑADIR / EDITAR MAQUETACIÓN
+       ========================================================= -->
+  <div id="projectModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="projectModalTitle">Añadir Maquetación</h2>
+        <button type="button" id="btnCloseProjectModal" class="btn-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="projectForm" class="modal-body">
+        <div class="form-grid-2 form-group">
+          <div>
+            <label class="field-label" for="projTitle">Título de la web / maquetación *</label>
+            <input type="text" id="projTitle" class="input-field" placeholder="Ej: Landing Hotel Boutique" required />
+          </div>
+          <div>
+            <label class="field-label" for="projClient">Cliente o Referencia de proyecto</label>
+            <input type="text" id="projClient" class="input-field" placeholder="Ej: Mirai / Cliente Interno / Práctica" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">División del repositorio *</label>
+          <div id="modalCategorySelector" class="cat-selector-grid"></div>
+        </div>
+
+        <div class="form-grid-2 form-group">
+          <div>
+            <label class="field-label" for="projLiveUrl">URL Desplegada (Producción / Demo) *</label>
+            <input type="text" id="projLiveUrl" class="input-field mono" placeholder="https://mi-proyecto.vercel.app" required />
+          </div>
+          <div>
+            <label class="field-label" for="projDesignUrl">URL Figma o Repositorio GitHub</label>
+            <input type="text" id="projDesignUrl" class="input-field mono" placeholder="https://figma.com/file/... (opcional)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="projImageUrl">URL Captura de pantalla (opcional)</label>
+          <input type="text" id="projImageUrl" class="input-field" placeholder="Si lo dejas vacío se genera una ventana de navegador CSS automática" />
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="projTagInput">Stack tecnológico / Etiquetas</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="projTagInput" class="input-field" placeholder="Escribe tecnología y pulsa Añadir o Enter..." />
+            <button type="button" id="btnAddTag" class="btn btn-secondary">Añadir</button>
+          </div>
+          <div id="selectedTagsContainer" class="selected-tags-list"></div>
+          <div id="suggestedTagsContainer" class="suggested-row"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="projNotes">Notas de la maquetación</label>
+          <textarea id="projNotes" rows="3" class="input-field" style="resize: vertical;" placeholder="Detalles de maquetación, animaciones, estructura responsive o notas de entrega..."></textarea>
+        </div>
+
+        <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #cbd5e1; cursor: pointer; user-select: none;">
+          <input type="checkbox" id="projFavorite" style="width: 16px; height: 16px; accent-color: var(--accent-indigo);" />
+          <span>Marcar como maquetación Favorita</span>
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" id="btnCancelProjectModal" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" id="btnSaveProject" class="btn btn-primary">Guardar Maquetación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: ACCESOS (WHITELIST DE CORREOS ACREDITADOS - ADMIN)
+       ========================================================= -->
+  <div id="accessModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2>Gestión de Correos Acreditados</h2>
+          <p style="font-size: 0.74rem; color: var(--text-secondary);">Lista blanca oficial: solo estos correos pueden iniciar sesión en el repositorio</p>
+        </div>
+        <button type="button" id="btnCloseAccessModal" class="btn-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="addAccessForm" style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; margin-bottom: 18px;">
+          <label class="field-label">Acreditar nuevo correo para entrar</label>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="email" id="newWhitelistEmail" class="input-field" style="flex: 1; min-width: 190px;" placeholder="companero@empresa.com" required />
+            <select id="newWhitelistRole" class="input-field" style="width: auto;">
+              <option value="editor">Editor (Crear/Editar)</option>
+              <option value="viewer">Lector (Solo ver)</option>
+              <option value="admin">Administrador</option>
+            </select>
+            <button type="submit" class="btn btn-emerald">Acreditar</button>
+          </div>
+        </form>
+
+        <span style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">
+          Correos en Lista Blanca (<span id="whitelistModalTotal">0</span>)
+        </span>
+        <div id="whitelistContainer" class="whitelist-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: PROBAR FIREBASE CONFIG EN VIVO (ASISTENTE)
+       ========================================================= -->
+  <div id="firebaseSetupModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2>Probar Credenciales de Firebase en Vivo</h2>
+          <p style="font-size: 0.74rem; color: var(--text-secondary);">Pega el objeto JSON de tu Web App de Firebase para conectar con Auth y Firestore</p>
+        </div>
+        <button type="button" id="btnCloseFirebaseSetup" class="btn-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="firebaseSetupForm" class="modal-body">
+        <div class="form-group">
+          <label class="field-label" for="firebaseJsonTextarea">Objeto firebaseConfig (JSON o fragmento de Firebase Console)</label>
+          <textarea id="firebaseJsonTextarea" rows="8" class="input-field mono" style="font-size: 0.78rem;" placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "tu-repo.firebaseapp.com",
+  "projectId": "tu-repo",
+  "storageBucket": "tu-repo.appspot.com",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef"
+}' required></textarea>
+        </div>
+        <p style="font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 14px;">
+          Recuerda: para tu despliegue definitivo en <strong>GitHub + Vercel</strong>, pega también estos valores en la constante <code>FIREBASE_CONFIG</code> al inicio del archivo <code>index.html</code>.
+        </p>
+        <div class="modal-footer">
+          <button type="button" id="btnClearSavedFirebase" class="btn btn-amber">Volver a Modo Local</button>
+          <button type="submit" class="btn btn-primary">Guardar y Conectar Firebase</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: VISOR RESPONSIVE INTEGRADO
+       ========================================================= -->
+  <div id="previewModal" class="preview-fullscreen hidden">
+    <div class="preview-topbar">
+      <div style="min-width: 0;">
+        <h3 id="previewTitle" style="font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></h3>
+        <p id="previewUrlText" class="mono" style="font-size: 0.7rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></p>
+      </div>
+
+      <div class="viewport-switcher">
+        <button type="button" class="viewport-btn active" data-vp="desktop">Escritorio (100%)</button>
+        <button type="button" class="viewport-btn" data-vp="tablet">Tablet (768px)</button>
+        <button type="button" class="viewport-btn" data-vp="mobile">Móvil (390px)</button>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <a id="previewExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 7px 13px; font-size: 0.78rem;">
+          <span>Abrir en pestaña nueva</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <button type="button" id="btnClosePreview" class="btn-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="preview-stage">
+      <div id="iframeShell" class="iframe-shell vp-desktop">
+        <iframe id="previewIframe" title="Visor Responsive" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      </div>
+      <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 8px; text-align: center;">
+        Si el sitio externo bloquea iframes mediante cabeceras <code>X-Frame-Options</code>, pulsa <strong>"Abrir en pestaña nueva"</strong>.
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: CONFIRMAR ELIMINACIÓN
+       ========================================================= -->
+  <div id="deleteModal" class="modal-backdrop hidden">
+    <div class="modal-box sm" style="padding: 24px;">
+      <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 8px;">¿Eliminar esta maquetación?</h3>
+      <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 20px;">
+        Vas a eliminar <strong id="deleteProjectName" style="color: #ffffff;"></strong> de tu repositorio. Esta acción no se puede deshacer.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" id="btnCancelDelete" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="btnConfirmDelete" class="btn btn-danger">Eliminar definitivamente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCRIPT PRINCIPAL ES MODULE (LISTO PARA GITHUB + VERCEL)
+       ========================================================= -->
+  <script type="module">
+    // =========================================================================
+    // 1. CONFIGURACIÓN PARA DESPLIEGUE EN GITHUB + VERCEL
+    // Pega aquí las credenciales de tu Web App de Firebase antes de subir a GitHub:
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCaJgIYkAxdV2xhAxTUEB02aqIwp1c_YrE",
+      authDomain: "repositorio-webs.firebaseapp.com",
+      projectId: "repositorio-webs",
+      storageBucket: "repositorio-webs.firebasestorage.app",
+      messagingSenderId: "29171446973",
+      appId: "1:29171446973:web:8caa79fca4c5da431073d4"
+    };
+
+    // Claves de almacenamiento local para modo Demo / Pre-despliegue
+    const LS_KEYS = {
+      LIVE_FB_CONFIG: "devvault_live_firebase_config_v1",
+      PROJECTS: "devvault_local_projects_v1",
+      WHITELIST: "devvault_local_whitelist_v1",
+      SESSION: "devvault_local_session_v1"
+    };
+
+    // Divisiones exactas del repositorio
+    const CATEGORIES = [
+      {
+        key: "premium_now",
+        label: "Premium Now",
+        desc: "Webs y plantillas de alto estándar listas para producción",
+        badgeClass: "badge-premium",
+        gradClass: "grad-premium"
+      },
+      {
+        key: "clonaciones",
+        label: "Clonaciones",
+        desc: "Réplicas exactas de sitios de referencia y arquitectura UI",
+        badgeClass: "badge-clon",
+        gradClass: "grad-clon"
+      },
+      {
+        key: "diseno",
+        label: "Maquetadas a partir de diseño",
+        desc: "Pixel-perfect maquetadas desde Figma, Adobe XD o Sketch",
+        badgeClass: "badge-diseno",
+        gradClass: "grad-diseno"
+      }
+    ];
+
+    const SUGGESTED_TECHS = [
+      "HTML5", "CSS3", "JavaScript", "Tailwind", "WordPress", "GSAP",
+      "Figma", "SASS", "Astro", "Elementor", "Bootstrap", "Responsive"
+    ];
+
+    const DEMO_SAMPLE_PROJECTS = [
+      {
+        id: "demo_1",
+        title: "Hotel Boutique & Spa Mirador",
+        client: "Premium Now Showcase",
+        category: "premium_now",
+        liveUrl: "https://example.com",
+        designUrl: "https://github.com",
+        imageUrl: "",
+        tags: ["HTML5", "CSS3", "JavaScript", "GSAP"],
+        notes: "Motor de reservas integrado en cabecera, transiciones suaves y optimización Core Web Vitals.",
+        favorite: true,
+        createdAt: Date.now() - 86400000 * 2
+      },
+      {
+        id: "demo_2",
+        title: "Clon Landing Linear App Dark",
+        client: "Benchmark UI",
+        category: "clonaciones",
+        liveUrl: "https://www.wikipedia.org",
+        designUrl: "https://github.com",
+        imageUrl: "",
+        tags: ["HTML5", "Tailwind", "JavaScript"],
+        notes: "Clonación pixel-perfect de iluminaciones radiales, bordes translúcidos y bento grid responsive.",
+        favorite: false,
+        createdAt: Date.now() - 86400000 * 6
+      },
+      {
+        id: "demo_3",
+        title: "Portal Corporativo Estudio Arquitectura",
+        client: "Entrega desde Figma",
+        category: "diseno",
+        liveUrl: "https://example.org",
+        designUrl: "https://figma.com",
+        imageUrl: "",
+        tags: ["HTML5", "CSS3", "Figma", "Responsive"],
+        notes: "Maquetado fiel a partir de diseño en Figma (desktop 1440px, tablet 768px y móvil 390px).",
+        favorite: true,
+        createdAt: Date.now() - 86400000 * 1
+      }
+    ];
+
+    // Estado central de la aplicación
+    const state = {
+      mode: "local", // 'cloud' (Firebase real) | 'local' (Demo pre-deploy)
+      hasHardcodedConfig: false,
+      fb: null, // Contendrá SDKs y referencias { auth, db, fns... } solo si Firebase está activo
+
+      currentUserEmail: "",
+      currentUserRole: "viewer", // 'admin' | 'editor' | 'viewer'
+      isOwner: false,
+
+      authTab: "signin", // 'signin' | 'register'
+      whitelist: [],
+      projects: [],
+
+      activeTab: "all", // 'all' | 'premium_now' | 'clonaciones' | 'diseno'
+      onlyFavorites: false,
+      searchQuery: "",
+      sortBy: "newest", // 'newest' | 'oldest' | 'az'
+      viewMode: "grid",
+
+      editingId: null,
+      modalCategory: "premium_now",
+      modalTags: [],
+      deletingProject: null
+    };
+
+    let unsubProjects = null;
+    let unsubWhitelist = null;
+    let toastTimeout = null;
+
+    // =========================================================================
+    // UTILIDADES
+    // =========================================================================
+    function escapeHtml(val) {
+      return String(val || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function normalizeUrl(raw) {
+      const trimmed = (raw || "").trim();
+      if (!trimmed) return "";
+      return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    }
+
+    function normalizeCategoryKey(cat) {
+      if (cat === "premium_now" || cat === "Premium Now") return "premium_now";
+      if (cat === "clonaciones" || cat === "Clonaciones") return "clonaciones";
+      if (cat === "diseno" || cat === "Maquetadas a partir de diseño") return "diseno";
+      return "premium_now";
+    }
+
+    function getCategoryMeta(key) {
+      const norm = normalizeCategoryKey(key);
+      return CATEGORIES.find((c) => c.key === norm) || CATEGORIES[0];
+    }
+
+    function showToast(message, type = "success") {
+      const el = document.getElementById("toastBox");
+      el.textContent = message;
+      el.className = `toast ${type}`;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add("hidden"), 3800);
+    }
+
+    function showLoginError(msg) {
+      const box = document.getElementById("loginErrorBox");
+      if (!msg) {
+        box.classList.add("hidden");
+        box.textContent = "";
+      } else {
+        box.textContent = msg;
+        box.classList.remove("hidden");
+      }
+    }
+
+    function isValidFirebaseConfig(cfg) {
+      return Boolean(
+        cfg &&
+        typeof cfg.apiKey === "string" &&
+        cfg.apiKey.trim().length > 10 &&
+        !cfg.apiKey.includes("TU_API_KEY") &&
+        typeof cfg.projectId === "string" &&
+        cfg.projectId.trim().length > 1
+      );
+    }
+
+    function resolveActiveFirebaseConfig() {
+      if (isValidFirebaseConfig(FIREBASE_CONFIG)) {
+        state.hasHardcodedConfig = true;
+        return FIREBASE_CONFIG;
+      }
+      try {
+        const saved = localStorage.getItem(LS_KEYS.LIVE_FB_CONFIG);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (isValidFirebaseConfig(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.warn("Configuración local de prueba inválida:", e);
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 2. ARRANQUE SEGURO: NUNCA LLAMA A initializeApp SI apiKey ESTÁ VACÍO
+    // =========================================================================
+    async function bootstrapApp() {
+      const activeConfig = resolveActiveFirebaseConfig();
+
+      if (activeConfig) {
+        const ok = await initCloudFirebaseMode(activeConfig);
+        if (ok) return;
+      }
+
+      // Si FIREBASE_CONFIG está vacío (pre-despliegue), iniciamos Modo Local sin errores
+      initLocalDemoEngine();
+    }
+
+    async function initCloudFirebaseMode(configObj) {
+      try {
+        // Carga modular oficial v10.14.1 desde CDN gstatic SOLO cuando existe apiKey válida
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+        ]);
+
+        const fbApp = appMod.initializeApp(configObj);
+        const auth = authMod.getAuth(fbApp);
+        const db = fsMod.getFirestore(fbApp);
+
+        state.mode = "cloud";
+        state.fb = { auth, db, authMod, fsMod };
+
+        authMod.onAuthStateChanged(auth, async (user) => {
+          if (!user || !user.email) {
+            cleanupCloudListeners();
+            state.currentUserEmail = "";
+            renderScreen("login");
+            return;
+          }
+
+          await verifyCloudWhitelistAndEnter(user);
+        });
+
+        return true;
+      } catch (err) {
+        console.error("Error conectando Firebase:", err);
+        localStorage.removeItem(LS_KEYS.LIVE_FB_CONFIG);
+        showToast("Credenciales de Firebase inválidas. Volviendo a Modo Local.", "error");
+        return false;
+      }
+    }
+
+    function cleanupCloudListeners() {
+      if (unsubProjects) { unsubProjects(); unsubProjects = null; }
+      if (unsubWhitelist) { unsubWhitelist(); unsubWhitelist = null; }
+    }
+
+    // Verificación estricta de Lista Blanca en Firestore ('whitelist' por email en minúsculas)
+    async function verifyCloudWhitelistAndEnter(user) {
+      const { db, auth, authMod, fsMod } = state.fb;
+      const emailKey = user.email.toLowerCase().trim();
+
+      try {
+        const wlDocRef = fsMod.doc(db, "whitelist", emailKey);
+        const wlSnap = await fsMod.getDoc(wlDocRef);
+
+        if (!wlSnap.exists()) {
+          // Comprobar si la colección 'whitelist' está completamente vacía (Bootstrap del primer propietario)
+          const allWlSnap = await fsMod.getDocs(fsMod.collection(db, "whitelist"));
+          if (allWlSnap.empty) {
+            await fsMod.setDoc(wlDocRef, {
+              email: emailKey,
+              role: "admin",
+              isOwner: true,
+              addedAt: Date.now()
+            });
+            state.currentUserEmail = emailKey;
+            state.currentUserRole = "admin";
+            state.isOwner = true;
+            showToast(`Propietario registrado: ${emailKey}`);
+            startCloudRealtimeSync();
+            renderScreen("app");
+            return;
+          }
+
+          // Si NO está acreditado -> cerrar sesión inmediatamente y denegar entrada
+          await authMod.signOut(auth);
+          state.currentUserEmail = "";
+          renderScreen("login");
+          showLoginError("Acceso restringido: tu correo no está en la lista de correos acreditados.");
+          return;
+        }
+
+        const data = wlSnap.data();
+        state.currentUserEmail = emailKey;
+        state.currentUserRole = data.role || "viewer";
+        state.isOwner = Boolean(data.isOwner);
+        showLoginError("");
+        startCloudRealtimeSync();
+        renderScreen("app");
+      } catch (err) {
+        console.error("Error verificando whitelist en Firestore:", err);
+        await authMod.signOut(auth);
+        renderScreen("login");
+        showLoginError("Error leyendo permisos en Firestore. Revisa las reglas de tu base de datos.");
+      }
+    }
+
+    function startCloudRealtimeSync() {
+      cleanupCloudListeners();
+      const { db, fsMod } = state.fb;
+
+      // Sincronización en tiempo real de colección 'projects'
+      unsubProjects = fsMod.onSnapshot(fsMod.collection(db, "projects"), (snap) => {
+        state.projects = snap.docs.map((d) => ({
+          id: d.id,
+          ...d.data(),
+          category: normalizeCategoryKey(d.data().category)
+        }));
+        renderRepositoryContent();
+      });
+
+      // Sincronización en tiempo real de colección 'whitelist'
+      unsubWhitelist = fsMod.onSnapshot(fsMod.collection(db, "whitelist"), (snap) => {
+        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (a.isOwner ? -1 : b.isOwner ? 1 : a.email.localeCompare(b.email)));
+        state.whitelist = list;
+
+        const me = list.find((item) => item.email.toLowerCase() === state.currentUserEmail);
+        if (me) {
+          state.currentUserRole = me.role || "viewer";
+          state.isOwner = Boolean(me.isOwner);
+        }
+        updateHeaderPermissionsUI();
+        if (!document.getElementById("accessModal").classList.contains("hidden")) {
+          renderWhitelistModalItems();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 3. MOTOR LOCAL DEMO (PARA PROBAR SIN FIREBASE O ANTES DE SUBIR A GITHUB)
+    // =========================================================================
+    function initLocalDemoEngine() {
+      state.mode = "local";
+
+      try {
+        const rawWl = localStorage.getItem(LS_KEYS.WHITELIST);
+        state.whitelist = rawWl ? JSON.parse(rawWl) : [];
+
+        const rawProj = localStorage.getItem(LS_KEYS.PROJECTS);
+        if (rawProj) {
+          state.projects = JSON.parse(rawProj).map((p) => ({
+            ...p,
+            category: normalizeCategoryKey(p.category)
+          }));
+        } else {
+          state.projects = [...DEMO_SAMPLE_PROJECTS];
+          localStorage.setItem(LS_KEYS.PROJECTS, JSON.stringify(state.projects));
+        }
+
+        const savedSession = localStorage.getItem(LS_KEYS.SESSION);
+        if (savedSession) {
+          const found = state.whitelist.find((w) => w.email.toLowerCase() === savedSession.toLowerCase());
+          if (found) {
+            state.currentUserEmail = found.email;
+            state.currentUserRole = found.role;
+            state.isOwner = Boolean(found.isOwner);
+            renderScreen("app");
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Error leyendo almacenamiento local:", e);
+      }
+
+      renderScreen("login");
+    }
+
+    function saveLocalProjects() {
+      localStorage.setItem(LS_KEYS.PROJECTS, JSON.stringify(state.projects));
+      renderRepositoryContent();
+    }
+
+    function saveLocalWhitelist() {
+      localStorage.setItem(LS_KEYS.WHITELIST, JSON.stringify(state.whitelist));
+      updateHeaderPermissionsUI();
+      renderWhitelistModalItems();
+    }
+
+    // =========================================================================
+    // 4. CONTROL DE PANTALLAS Y PERMISOS DE INTERFAZ
+    // =========================================================================
+    function renderScreen(screenName) {
+      document.getElementById("loadingView").classList.add("hidden");
+      const loginView = document.getElementById("loginView");
+      const appView = document.getElementById("appView");
+
+      if (screenName === "login") {
+        appView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+        configureLoginUI();
+      } else {
+        loginView.classList.add("hidden");
+        appView.classList.remove("hidden");
+        updateHeaderPermissionsUI();
+        renderRepositoryContent();
+      }
+    }
+
+    function configureLoginUI() {
+      const assistant = document.getElementById("deployAssistantCard");
+      const layoutGrid = document.getElementById("loginLayoutGrid");
+      const engineBadge = document.getElementById("loginEngineBadge");
+      const googleArea = document.getElementById("googleAuthArea");
+      const banner = document.getElementById("loginInfoBanner");
+      const resetBtn = document.getElementById("btnResetPassword");
+
+      if (state.mode === "cloud") {
+        engineBadge.className = "mode-pill cloud";
+        engineBadge.textContent = "Firebase Cloud";
+        googleArea.classList.remove("hidden");
+        resetBtn.classList.remove("hidden");
+
+        if (state.hasHardcodedConfig) {
+          assistant.classList.add("hidden");
+          layoutGrid.classList.remove("with-assistant");
+        } else {
+          assistant.classList.remove("hidden");
+          layoutGrid.classList.add("with-assistant");
+        }
+
+        banner.className = "info-banner emerald";
+        banner.innerHTML = `<div>Conectado a <strong>Firebase Auth + Firestore</strong>. Solo pueden acceder los correos incluidos en tu lista blanca (el primer correo en autenticarse se registra como Propietario).</div>`;
+      } else {
+        engineBadge.className = "mode-pill local";
+        engineBadge.textContent = "Pre-Deploy / Local";
+        googleArea.classList.add("hidden");
+        resetBtn.classList.add("hidden");
+        assistant.classList.remove("hidden");
+        layoutGrid.classList.add("with-assistant");
+
+        if (state.whitelist.length === 0) {
+          banner.className = "info-banner emerald";
+          banner.innerHTML = `<div><strong>Modo Local listo:</strong> Introduce tu correo abajo para acreditarte como <strong>Administrador Propietario</strong> o usa el botón verde del asistente.</div>`;
+        } else {
+          banner.className = "info-banner neutral";
+          banner.innerHTML = `<div>Modo Local activo. Inicia sesión con uno de los correos acreditados en tu lista blanca local.</div>`;
+        }
+      }
+    }
+
+    function canEditProjects() {
+      return state.currentUserRole === "admin" || state.currentUserRole === "editor" || state.isOwner;
+    }
+
+    function isAdminUser() {
+      return state.currentUserRole === "admin" || state.isOwner;
+    }
+
+    function updateHeaderPermissionsUI() {
+      const pill = document.getElementById("headerStoragePill");
+      if (state.mode === "cloud") {
+        pill.className = "mode-pill cloud";
+        pill.textContent = "Vercel / Firebase Cloud";
+      } else {
+        pill.className = "mode-pill local";
+        pill.textContent = "Modo Local";
+      }
+
+      document.getElementById("headerUserEmail").textContent = state.currentUserEmail;
+      document.getElementById("headerUserRole").textContent = state.isOwner
+        ? "Propietario (Admin)"
+        : state.currentUserRole === "admin"
+        ? "Administrador"
+        : state.currentUserRole === "editor"
+        ? "Editor"
+        : "Lector";
+
+      document.getElementById("whitelistCountChip").textContent = state.whitelist.length || 1;
+
+      // Mostrar botón Accesos SOLO a Administradores
+      const accessBtn = document.getElementById("btnOpenAccessModal");
+      if (isAdminUser()) accessBtn.classList.remove("hidden");
+      else accessBtn.classList.add("hidden");
+
+      // Ocultar Añadir e Importar a usuarios con rol 'viewer'
+      const newBtn = document.getElementById("btnOpenNewProject");
+      const importBtn = document.getElementById("btnImportJson");
+      if (canEditProjects()) {
+        newBtn.classList.remove("hidden");
+        importBtn.classList.remove("hidden");
+      } else {
+        newBtn.classList.add("hidden");
+        importBtn.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 5. AUTENTICACIÓN (CORREO/CONTRASEÑA, GOOGLE, RESET PASSWORD, DEMO)
+    // =========================================================================
+    document.getElementById("tabSignInBtn").addEventListener("click", () => {
+      state.authTab = "signin";
+      document.getElementById("tabSignInBtn").classList.add("active");
+      document.getElementById("tabRegisterBtn").classList.remove("active");
+      document.getElementById("btnSubmitLogin").textContent = "Acceder al Repositorio";
+      showLoginError("");
+    });
+
+    document.getElementById("tabRegisterBtn").addEventListener("click", () => {
+      state.authTab = "register";
+      document.getElementById("tabRegisterBtn").classList.add("active");
+      document.getElementById("tabSignInBtn").classList.remove("active");
+      document.getElementById("btnSubmitLogin").textContent = "Crear Cuenta y Verificar Correo";
+      showLoginError("");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showLoginError("");
+
+      const email = document.getElementById("loginEmailInput").value.toLowerCase().trim();
+      const password = document.getElementById("loginPasswordInput").value;
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showLoginError("Introduce un correo electrónico válido.");
+        return;
+      }
+
+      if (state.mode === "cloud") {
+        if (!password || password.length < 6) {
+          showLoginError("La contraseña debe tener al menos 6 caracteres.");
+          return;
+        }
+        const { auth, authMod } = state.fb;
+        try {
+          if (state.authTab === "register") {
+            await authMod.createUserWithEmailAndPassword(auth, email, password);
+          } else {
+            await authMod.signInWithEmailAndPassword(auth, email, password);
+          }
+          // onAuthStateChanged verificará la colección 'whitelist' automáticamente
+        } catch (err) {
+          const code = err.code || "";
+          if (code.includes("email-already-in-use")) {
+            showLoginError("Este correo ya tiene cuenta creada. Cambia a la pestaña 'Iniciar Sesión'.");
+          } else if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) {
+            showLoginError("Correo o contraseña incorrectos (si acabas de ser acreditado, usa 'Crear Cuenta Acreditada').");
+          } else {
+            showLoginError(`No se pudo autenticar (${code || err.message}).`);
+          }
+        }
+      } else {
+        // Modo Local
+        if (state.whitelist.length === 0) {
+          const ownerEntry = { email, role: "admin", isOwner: true, addedAt: Date.now() };
+          state.whitelist = [ownerEntry];
+          localStorage.setItem(LS_KEYS.WHITELIST, JSON.stringify(state.whitelist));
+          localStorage.setItem(LS_KEYS.SESSION, email);
+          state.currentUserEmail = email;
+          state.currentUserRole = "admin";
+          state.isOwner = true;
+          showToast(`¡Bienvenido! ${email} registrado como Propietario en Modo Local.`);
+          renderScreen("app");
+          return;
+        }
+
+        const found = state.whitelist.find((w) => w.email.toLowerCase() === email);
+        if (!found) {
+          showLoginError("Acceso restringido: tu correo no está en la lista de correos acreditados.");
+          return;
+        }
+
+        localStorage.setItem(LS_KEYS.SESSION, email);
+        state.currentUserEmail = found.email;
+        state.currentUserRole = found.role;
+        state.isOwner = Boolean(found.isOwner);
+        renderScreen("app");
+      }
+    });
+
+    // Google Sign-In en Modo Cloud
+    document.getElementById("btnGoogleLogin").addEventListener("click", async () => {
+      if (state.mode !== "cloud" || !state.fb) return;
+      showLoginError("");
+      const { auth, authMod } = state.fb;
+      try {
+        const provider = new authMod.GoogleAuthProvider();
+        await authMod.signInWithPopup(auth, provider);
+      } catch (err) {
+        showLoginError("No se completó el acceso con Google. Verifica que Google esté activado en Firebase Auth y tu dominio autorizado.");
+      }
+    });
+
+    // Restablecer contraseña por correo en Modo Cloud
+    document.getElementById("btnResetPassword").addEventListener("click", async () => {
+      if (state.mode !== "cloud" || !state.fb) return;
+      const email = document.getElementById("loginEmailInput").value.toLowerCase().trim();
+      if (!email) {
+        showLoginError("Escribe tu correo arriba primero para enviarte el enlace de recuperación.");
+        return;
+      }
+      try {
+        await state.fb.authMod.sendPasswordResetEmail(state.fb.auth, email);
+        showToast(`Correo de recuperación enviado a ${email}`);
+      } catch (err) {
+        showLoginError("No se pudo enviar el correo de recuperación. Verifica la dirección.");
+      }
+    });
+
+    // Botón rápido Demo Local desde el asistente
+    document.getElementById("btnQuickLocalDemo").addEventListener("click", () => {
+      if (state.whitelist.length === 0) {
+        const demoOwner = { email: "admin@mirepositorio.dev", role: "admin", isOwner: true, addedAt: Date.now() };
+        state.whitelist = [demoOwner];
+        localStorage.setItem(LS_KEYS.WHITELIST, JSON.stringify(state.whitelist));
+      }
+      const firstAdmin = state.whitelist[0];
+      localStorage.setItem(LS_KEYS.SESSION, firstAdmin.email);
+      state.currentUserEmail = firstAdmin.email;
+      state.currentUserRole = firstAdmin.role;
+      state.isOwner = Boolean(firstAdmin.isOwner);
+      showToast("Sesión Demo iniciada con proyectos de muestra.");
+      renderScreen("app");
+    });
+
+    // Cerrar sesión
+    document.getElementById("btnLogoutMain").addEventListener("click", async () => {
+      if (state.mode === "cloud" && state.fb) {
+        await state.fb.authMod.signOut(state.fb.auth);
+      } else {
+        localStorage.removeItem(LS_KEYS.SESSION);
+        state.currentUserEmail = "";
+        renderScreen("login");
+      }
+    });
+
+    // =========================================================================
+    // 6. ASISTENTE DE CONEXIÓN FIREBASE EN VIVO
+    // =========================================================================
+    document.getElementById("btnOpenLiveFirebaseSetup").addEventListener("click", () => {
+      const saved = localStorage.getItem(LS_KEYS.LIVE_FB_CONFIG) || "";
+      document.getElementById("firebaseJsonTextarea").value = saved;
+      document.getElementById("firebaseSetupModal").classList.remove("hidden");
+    });
+
+    document.getElementById("btnCloseFirebaseSetup").addEventListener("click", () => {
+      document.getElementById("firebaseSetupModal").classList.add("hidden");
+    });
+
+    document.getElementById("btnClearSavedFirebase").addEventListener("click", () => {
+      localStorage.removeItem(LS_KEYS.LIVE_FB_CONFIG);
+      window.location.reload();
+    });
+
+    document.getElementById("firebaseSetupForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      let raw = document.getElementById("firebaseJsonTextarea").value.trim();
+
+      // Permitir pegar tanto JSON estricto como objeto JS de consola de Firebase
+      const firstBrace = raw.indexOf("{");
+      const lastBrace = raw.lastIndexOf("}");
+      if (firstBrace !== -1 && lastBrace !== -1) {
+        raw = raw.slice(firstBrace, lastBrace + 1);
+      }
+      // Convertir claves sin comillas si pegó snippet JS directo
+      const normalizedJson = raw
+        .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":')
+        .replace(/,\s*}/g, "}");
+
+      try {
+        const parsed = JSON.parse(normalizedJson);
+        if (!isValidFirebaseConfig(parsed)) {
+          showToast("El objeto debe incluir al menos un apiKey y projectId válidos.", "error");
+          return;
+        }
+        localStorage.setItem(LS_KEYS.LIVE_FB_CONFIG, JSON.stringify(parsed));
+        window.location.reload();
+      } catch (err) {
+        showToast("Formato inválido. Asegúrate de pegar las llaves { ... } de firebaseConfig.", "error");
+      }
+    });
+
+    // =========================================================================
+    // 7. RENDERIZADO DE CONTADORES, PESTAÑAS Y TARJETAS DE PROYECTOS
+    // =========================================================================
+    function renderRepositoryContent() {
+      const counts = {
+        all: state.projects.length,
+        premium_now: 0,
+        clonaciones: 0,
+        diseno: 0
+      };
+
+      state.projects.forEach((p) => {
+        const k = normalizeCategoryKey(p.category);
+        if (counts[k] !== undefined) counts[k]++;
+      });
+
+      // Tarjetas superiores de las 3 divisiones
+      const divBox = document.getElementById("divisionsContainer");
+      divBox.innerHTML = CATEGORIES.map((cat) => {
+        const c = counts[cat.key] || 0;
+        const active = state.activeTab === cat.key;
+        return `
+          <button type="button" class="division-card ${active ? "active" : ""}" data-cat="${cat.key}">
+            <div style="position:relative;z-index:1;">
+              <span class="badge ${cat.badgeClass}">${escapeHtml(cat.label)}</span>
+              <p class="division-desc">${escapeHtml(cat.desc)}</p>
+            </div>
+            <div class="division-number">
+              <strong>${c}</strong>
+              <span>${c === 1 ? "web" : "webs"}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      divBox.querySelectorAll(".division-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const k = card.getAttribute("data-cat");
+          state.activeTab = state.activeTab === k ? "all" : k;
+          renderRepositoryContent();
+        });
+      });
+
+      // Pestañas de filtro
+      const tabs = [
+        { key: "all", label: "Todas" },
+        ...CATEGORIES.map((c) => ({ key: c.key, label: c.label }))
+      ];
+      const tabsBox = document.getElementById("tabsContainer");
+      tabsBox.innerHTML = tabs.map((t) => `
+        <button type="button" class="tab-btn ${state.activeTab === t.key ? "active" : ""}" data-tab="${t.key}">
+          <span>${escapeHtml(t.label)}</span>
+          <span class="tab-count">${counts[t.key] ?? 0}</span>
+        </button>
+      `).join("");
+
+      tabsBox.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.getAttribute("data-tab");
+          renderRepositoryContent();
+        });
+      });
+
+      // Botón Favoritas
+      const favBtn = document.getElementById("btnToggleFavorites");
+      const favStar = document.getElementById("favFilterStar");
+      if (state.onlyFavorites) {
+        favBtn.classList.add("active");
+        favStar.setAttribute("fill", "#fbbf24");
+      } else {
+        favBtn.classList.remove("active");
+        favStar.setAttribute("fill", "none");
+      }
+
+      renderFilteredProjects();
+    }
+
+    function getFilteredAndSortedProjects() {
+      const q = state.searchQuery.toLowerCase().trim();
+
+      const filtered = state.projects.filter((p) => {
+        const catKey = normalizeCategoryKey(p.category);
+        const matchTab = state.activeTab === "all" || catKey === state.activeTab;
+        const matchFav = !state.onlyFavorites || Boolean(p.favorite);
+        if (!matchTab || !matchFav) return false;
+        if (!q) return true;
+
+        const inTitle = (p.title || "").toLowerCase().includes(q);
+        const inClient = (p.client || "").toLowerCase().includes(q);
+        const inUrl = (p.liveUrl || "").toLowerCase().includes(q);
+        const inNotes = (p.notes || "").toLowerCase().includes(q);
+        const inTags = Array.isArray(p.tags) && p.tags.some((t) => t.toLowerCase().includes(q));
+        return inTitle || inClient || inUrl || inNotes || inTags;
+      });
+
+      filtered.sort((a, b) => {
+        if (state.sortBy === "oldest") return (a.createdAt || 0) - (b.createdAt || 0);
+        if (state.sortBy === "az") return (a.title || "").localeCompare(b.title || "");
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      return filtered;
+    }
+
+    function renderFilteredProjects() {
+      const section = document.getElementById("projectsSection");
+      const list = getFilteredAndSortedProjects();
+      const editable = canEditProjects();
+
+      document.getElementById("resultsCounter").textContent = list.length;
+
+      if (list.length === 0) {
+        const emptyRepo = state.projects.length === 0;
+        section.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 style="font-size:1.08rem;font-weight:700;margin-bottom:8px;">
+              ${emptyRepo ? "Aún no has añadido maquetaciones al repositorio" : "Ninguna maquetación coincide con tu búsqueda"}
+            </h3>
+            <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:20px;">
+              ${emptyRepo
+                ? "Guarda tus webs de Premium Now, Clonaciones o Maquetadas a partir de diseño para tenerlas siempre accesibles."
+                : "Prueba con otros términos o restablece los filtros activos."}
+            </p>
+            ${emptyRepo && editable
+              ? `<button type="button" id="btnEmptyCreate" class="btn btn-primary">+ Añadir mi primera maquetación</button>`
+              : `<button type="button" id="btnEmptyReset" class="btn btn-secondary">Restablecer filtros</button>`
+            }
+          </div>
+        `;
+        document.getElementById("btnEmptyCreate")?.addEventListener("click", () => openProjectModal());
+        document.getElementById("btnEmptyReset")?.addEventListener("click", () => {
+          state.activeTab = "all";
+          state.onlyFavorites = false;
+          state.searchQuery = "";
+          document.getElementById("searchInput").value = "";
+          document.getElementById("btnClearSearch").classList.add("hidden");
+          renderRepositoryContent();
+        });
+        return;
+      }
+
+      if (state.viewMode === "grid") {
+        section.innerHTML = `<div class="projects-grid">${list.map((p) => renderCardHtml(p, editable)).join("")}</div>`;
+      } else {
+        section.innerHTML = `<div class="projects-list">${list.map((p) => renderListRowHtml(p, editable)).join("")}</div>`;
+      }
+
+      bindCardEvents(section);
+    }
+
+    function renderCardHtml(p, editable) {
+      const cat = getCategoryMeta(p.category);
+      const domain = (p.liveUrl || "").replace(/^https?:\/\//i, "");
+      const tags = Array.isArray(p.tags) ? p.tags : [];
+
+      const mockupCover = `
+        <div class="browser-fallback ${cat.gradClass}">
+          <div class="browser-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="browser-domain mono">${escapeHtml(domain)}</span>
+          </div>
+          <div class="fallback-title-box">
+            <strong>${escapeHtml(p.title)}</strong>
+            <span class="mono">${escapeHtml(tags.slice(0, 3).join(" • ") || cat.label)}</span>
+          </div>
+        </div>
+      `;
+
+      const coverHtml = p.imageUrl
+        ? `<img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+           <div class="browser-fallback ${cat.gradClass}" style="display:none;">
+             <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="browser-domain mono">${escapeHtml(domain)}</span></div>
+             <div class="fallback-title-box"><strong>${escapeHtml(p.title)}</strong></div>
+           </div>`
+        : mockupCover;
+
+      return `
+        <article class="project-card">
+          <div class="card-cover">
+            ${coverHtml}
+            <div class="cover-badge">
+              <span class="badge ${cat.badgeClass}">${escapeHtml(cat.label)}</span>
+            </div>
+            ${editable ? `
+              <button type="button" class="cover-fav-btn ${p.favorite ? "is-fav" : ""}" data-action="fav" data-id="${escapeHtml(p.id)}" title="Favorita">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="${p.favorite ? "#fbbf24" : "none"}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            ` : ""}
+          </div>
+
+          <div class="card-body">
+            ${p.client ? `<span class="client-ref">${escapeHtml(p.client)}</span>` : ""}
+            <h3 class="card-title">${escapeHtml(p.title)}</h3>
+            <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="card-url mono">
+              <span>${escapeHtml(p.liveUrl)}</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+
+            ${p.notes
+              ? `<p class="card-notes">${escapeHtml(p.notes)}</p>`
+              : `<p class="card-notes empty">Sin notas adicionales.</p>`
+            }
+
+            <div class="tags-wrap">
+              ${tags.map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join("")}
+            </div>
+
+            <div class="card-footer">
+              <div class="card-footer-left">
+                <button type="button" class="btn-preview-sm" data-action="preview" data-id="${escapeHtml(p.id)}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>Previsualizar</span>
+                </button>
+                <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Abrir URL desplegada">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+                ${p.designUrl ? `
+                  <a href="${escapeHtml(p.designUrl)}" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Abrir Figma / Repositorio">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                  </a>
+                ` : ""}
+              </div>
+
+              <div class="card-footer-right">
+                ${editable ? `
+                  <button type="button" class="btn-icon" data-action="edit" data-id="${escapeHtml(p.id)}" title="Editar">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </button>
+                  <button type="button" class="btn-icon danger" data-action="delete" data-id="${escapeHtml(p.id)}" title="Eliminar">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderListRowHtml(p, editable) {
+      const cat = getCategoryMeta(p.category);
+      const tags = Array.isArray(p.tags) ? p.tags : [];
+
+      return `
+        <div class="list-row">
+          <div class="list-row-main">
+            ${editable ? `
+              <button type="button" style="margin-top:3px;color:${p.favorite ? "#fbbf24" : "var(--text-muted)"};" data-action="fav" data-id="${escapeHtml(p.id)}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="${p.favorite ? "#fbbf24" : "none"}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            ` : ""}
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <strong style="font-size:0.95rem;">${escapeHtml(p.title)}</strong>
+                <span class="badge ${cat.badgeClass}">${escapeHtml(cat.label)}</span>
+                ${p.client ? `<span style="font-size:0.72rem;color:var(--text-muted);">• ${escapeHtml(p.client)}</span>` : ""}
+              </div>
+              <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="card-url mono" style="margin-bottom:5px;">
+                <span>${escapeHtml(p.liveUrl)}</span>
+              </a>
+              ${tags.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;">${tags.map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+            <button type="button" class="btn-preview-sm" data-action="preview" data-id="${escapeHtml(p.id)}">Previsualizar</button>
+            <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:6px 12px;font-size:0.75rem;">Abrir</a>
+            ${editable ? `
+              <button type="button" class="btn-icon" data-action="edit" data-id="${escapeHtml(p.id)}" title="Editar">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </button>
+              <button type="button" class="btn-icon danger" data-action="delete" data-id="${escapeHtml(p.id)}" title="Eliminar">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindCardEvents(container) {
+      container.querySelectorAll("[data-action]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const action = btn.getAttribute("data-action");
+          const id = btn.getAttribute("data-id");
+          const project = state.projects.find((p) => p.id === id);
+          if (!project) return;
+
+          if (action === "preview") openPreviewModal(project);
+          else if (action === "edit") openProjectModal(project);
+          else if (action === "delete") openDeleteModal(project);
+          else if (action === "fav") await toggleFavoriteProject(project);
+        });
+      });
+    }
+
+    async function toggleFavoriteProject(project) {
+      if (!canEditProjects()) return;
+      if (state.mode === "cloud") {
+        const { db, fsMod } = state.fb;
+        await fsMod.updateDoc(fsMod.doc(db, "projects", project.id), {
+          favorite: !project.favorite
+        });
+      } else {
+        project.favorite = !project.favorite;
+        saveLocalProjects();
+      }
+    }
+
+    // =========================================================================
+    // 8. CRUD MODAL (AÑADIR / EDITAR MAQUETACIÓN)
+    // =========================================================================
+    function openProjectModal(project = null) {
+      if (!canEditProjects()) return;
+
+      state.editingId = project ? project.id : null;
+      document.getElementById("projectModalTitle").textContent = project
+        ? "Editar Maquetación"
+        : "Añadir Maquetación";
+      document.getElementById("btnSaveProject").textContent = project
+        ? "Guardar Cambios"
+        : "Guardar Maquetación";
+
+      document.getElementById("projTitle").value = project?.title || "";
+      document.getElementById("projClient").value = project?.client || "";
+      document.getElementById("projLiveUrl").value = project?.liveUrl || "";
+      document.getElementById("projDesignUrl").value = project?.designUrl || "";
+      document.getElementById("projImageUrl").value = project?.imageUrl || "";
+      document.getElementById("projNotes").value = project?.notes || "";
+      document.getElementById("projFavorite").checked = Boolean(project?.favorite);
+      document.getElementById("projTagInput").value = "";
+
+      state.modalCategory = project
+        ? normalizeCategoryKey(project.category)
+        : state.activeTab !== "all"
+        ? state.activeTab
+        : "premium_now";
+
+      state.modalTags = Array.isArray(project?.tags) ? [...project.tags] : [];
+
+      renderModalCategorySelector();
+      renderModalTagsUI();
+      document.getElementById("projectModal").classList.remove("hidden");
+    }
+
+    function renderModalCategorySelector() {
+      const wrap = document.getElementById("modalCategorySelector");
+      wrap.innerHTML = CATEGORIES.map((c) => `
+        <button type="button" class="cat-option-btn ${state.modalCategory === c.key ? "selected" : ""}" data-cat="${c.key}">
+          <span>${escapeHtml(c.label)}</span>
+        </button>
+      `).join("");
+
+      wrap.querySelectorAll(".cat-option-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.modalCategory = b.getAttribute("data-cat");
+          renderModalCategorySelector();
+        });
+      });
+    }
+
+    function renderModalTagsUI() {
+      const sel = document.getElementById("selectedTagsContainer");
+      sel.innerHTML = state.modalTags.map((t) => `
+        <span class="editable-tag">
+          <span>${escapeHtml(t)}</span>
+          <button type="button" data-rmtag="${escapeHtml(t)}" style="font-weight:700;">×</button>
+        </span>
+      `).join("");
+
+      sel.querySelectorAll("[data-rmtag]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const target = b.getAttribute("data-rmtag");
+          state.modalTags = state.modalTags.filter((x) => x !== target);
+          renderModalTagsUI();
+        });
+      });
+
+      const sug = document.getElementById("suggestedTagsContainer");
+      const avail = SUGGESTED_TECHS.filter((t) => !state.modalTags.includes(t)).slice(0, 9);
+      sug.innerHTML = `<span style="font-size:0.68rem;color:var(--text-muted);">Rápidas:</span>` +
+        avail.map((t) => `<button type="button" class="suggest-chip" data-addtag="${escapeHtml(t)}">+ ${escapeHtml(t)}</button>`).join("");
+
+      sug.querySelectorAll("[data-addtag]").forEach((b) => {
+        b.addEventListener("click", () => pushModalTag(b.getAttribute("data-addtag")));
+      });
+    }
+
+    function pushModalTag(raw) {
+      const clean = (raw || "").trim();
+      if (!clean) return;
+      if (!state.modalTags.includes(clean)) state.modalTags.push(clean);
+      document.getElementById("projTagInput").value = "";
+      renderModalTagsUI();
+    }
+
+    document.getElementById("btnAddTag").addEventListener("click", () => {
+      pushModalTag(document.getElementById("projTagInput").value);
+    });
+    document.getElementById("projTagInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        pushModalTag(e.target.value);
+      }
+    });
+
+    document.getElementById("btnOpenNewProject").addEventListener("click", () => openProjectModal());
+    document.getElementById("btnCloseProjectModal").addEventListener("click", () => {
+      document.getElementById("projectModal").classList.add("hidden");
+    });
+    document.getElementById("btnCancelProjectModal").addEventListener("click", () => {
+      document.getElementById("projectModal").classList.add("hidden");
+    });
+
+    document.getElementById("projectForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!canEditProjects()) return;
+
+      const title = document.getElementById("projTitle").value.trim();
+      const liveUrl = document.getElementById("projLiveUrl").value.trim();
+      if (!title || !liveUrl) {
+        showToast("El título y la URL desplegada son obligatorios.", "error");
+        return;
+      }
+
+      const pendingTag = document.getElementById("projTagInput").value.trim();
+      if (pendingTag && !state.modalTags.includes(pendingTag)) {
+        state.modalTags.push(pendingTag);
+      }
+
+      const payload = {
+        title,
+        client: document.getElementById("projClient").value.trim(),
+        category: state.modalCategory,
+        liveUrl: normalizeUrl(liveUrl),
+        designUrl: normalizeUrl(document.getElementById("projDesignUrl").value),
+        imageUrl: normalizeUrl(document.getElementById("projImageUrl").value),
+        tags: state.modalTags,
+        notes: document.getElementById("projNotes").value.trim(),
+        favorite: document.getElementById("projFavorite").checked,
+        updatedAt: Date.now(),
+        authorEmail: state.currentUserEmail
+      };
+
+      try {
+        if (state.mode === "cloud") {
+          const { db, fsMod } = state.fb;
+          if (state.editingId) {
+            await fsMod.updateDoc(fsMod.doc(db, "projects", state.editingId), payload);
+            showToast("Maquetación actualizada en Firestore.");
+          } else {
+            await fsMod.addDoc(fsMod.collection(db, "projects"), {
+              ...payload,
+              createdAt: Date.now()
+            });
+            showToast("Maquetación guardada en Firestore.");
+          }
+        } else {
+          if (state.editingId) {
+            state.projects = state.projects.map((p) =>
+              p.id === state.editingId ? { ...p, ...payload } : p
+            );
+            showToast("Maquetación actualizada.");
+          } else {
+            state.projects.unshift({
+              id: "local_" + Date.now(),
+              ...payload,
+              createdAt: Date.now()
+            });
+            showToast("Nueva maquetación añadida.");
+          }
+          saveLocalProjects();
+        }
+        document.getElementById("projectModal").classList.add("hidden");
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo guardar la maquetación.", "error");
+      }
+    });
+
+    // Eliminar proyecto
+    function openDeleteModal(project) {
+      state.deletingProject = project;
+      document.getElementById("deleteProjectName").textContent = `"${project.title}"`;
+      document.getElementById("deleteModal").classList.remove("hidden");
+    }
+
+    document.getElementById("btnCancelDelete").addEventListener("click", () => {
+      state.deletingProject = null;
+      document.getElementById("deleteModal").classList.add("hidden");
+    });
+
+    document.getElementById("btnConfirmDelete").addEventListener("click", async () => {
+      if (!canEditProjects() || !state.deletingProject) return;
+      const target = state.deletingProject;
+      try {
+        if (state.mode === "cloud") {
+          const { db, fsMod } = state.fb;
+          await fsMod.deleteDoc(fsMod.doc(db, "projects", target.id));
+        } else {
+          state.projects = state.projects.filter((p) => p.id !== target.id);
+          saveLocalProjects();
+        }
+        showToast(`"${target.title}" eliminada.`);
+        state.deletingProject = null;
+        document.getElementById("deleteModal").classList.add("hidden");
+      } catch (err) {
+        showToast("Error al eliminar la maquetación.", "error");
+      }
+    });
+
+    // =========================================================================
+    // 9. GESTIÓN DE CORREOS ACREDITADOS (WHITELIST - SOLO ADMIN)
+    // =========================================================================
+    document.getElementById("btnOpenAccessModal").addEventListener("click", () => {
+      if (!isAdminUser()) return;
+      renderWhitelistModalItems();
+      document.getElementById("accessModal").classList.remove("hidden");
+    });
+
+    document.getElementById("btnCloseAccessModal").addEventListener("click", () => {
+      document.getElementById("accessModal").classList.add("hidden");
+    });
+
+    function renderWhitelistModalItems() {
+      document.getElementById("whitelistModalTotal").textContent = state.whitelist.length;
+      const box = document.getElementById("whitelistContainer");
+
+      box.innerHTML = state.whitelist.map((w) => {
+        const isMe = w.email.toLowerCase() === state.currentUserEmail.toLowerCase();
+        const roleLabel = w.role === "admin"
+          ? "Administrador (Control total y accesos)"
+          : w.role === "editor"
+          ? "Editor (Puede añadir y editar webs)"
+          : "Lector (Solo ver y previsualizar)";
+
+        return `
+          <div class="whitelist-item">
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong style="font-size:0.85rem;">${escapeHtml(w.email)}</strong>
+                ${isMe ? `<span class="count-chip">Tú</span>` : ""}
+                ${w.isOwner ? `<span class="badge badge-premium" style="font-size:0.64rem;padding:2px 8px;">Propietario</span>` : ""}
+              </div>
+              <span style="font-size:0.72rem;color:var(--text-muted);">${roleLabel}</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              ${!w.isOwner ? `
+                <select class="input-field wl-role-sel" data-email="${escapeHtml(w.email)}" style="padding:5px 8px;font-size:0.75rem;width:auto;">
+                  <option value="editor" ${w.role === "editor" ? "selected" : ""}>Editor</option>
+                  <option value="viewer" ${w.role === "viewer" ? "selected" : ""}>Lector</option>
+                  <option value="admin" ${w.role === "admin" ? "selected" : ""}>Administrador</option>
+                </select>
+                <button type="button" class="btn-icon danger wl-revoke-btn" data-email="${escapeHtml(w.email)}" title="Revocar acceso">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              ` : `<span style="font-size:0.72rem;color:var(--text-muted);">Fijo</span>`}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll(".wl-role-sel").forEach((sel) => {
+        sel.addEventListener("change", async () => {
+          const emailKey = sel.getAttribute("data-email").toLowerCase();
+          const newRole = sel.value;
+          if (state.mode === "cloud") {
+            const { db, fsMod } = state.fb;
+            await fsMod.updateDoc(fsMod.doc(db, "whitelist", emailKey), { role: newRole });
+          } else {
+            state.whitelist = state.whitelist.map((item) =>
+              item.email.toLowerCase() === emailKey ? { ...item, role: newRole } : item
+            );
+            saveLocalWhitelist();
+          }
+          showToast(`Rol actualizado para ${emailKey}`);
+        });
+      });
+
+      box.querySelectorAll(".wl-revoke-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const emailKey = btn.getAttribute("data-email").toLowerCase();
+          if (state.mode === "cloud") {
+            const { db, fsMod } = state.fb;
+            await fsMod.deleteDoc(fsMod.doc(db, "whitelist", emailKey));
+          } else {
+            state.whitelist = state.whitelist.filter((item) => item.email.toLowerCase() !== emailKey);
+            saveLocalWhitelist();
+          }
+          showToast(`Acceso revocado para ${emailKey}`);
+        });
+      });
+    }
+
+    document.getElementById("addAccessForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser()) return;
+
+      const input = document.getElementById("newWhitelistEmail");
+      const role = document.getElementById("newWhitelistRole").value;
+      const emailKey = input.value.toLowerCase().trim();
+
+      if (!emailKey || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailKey)) {
+        showToast("Introduce un correo válido.", "error");
+        return;
+      }
+      if (state.whitelist.some((w) => w.email.toLowerCase() === emailKey)) {
+        showToast("Este correo ya está acreditado.", "error");
+        return;
+      }
+
+      const entry = {
+        email: emailKey,
+        role,
+        isOwner: false,
+        addedAt: Date.now(),
+        addedBy: state.currentUserEmail
+      };
+
+      try {
+        if (state.mode === "cloud") {
+          const { db, fsMod } = state.fb;
+          // Clave del documento = email en minúsculas
+          await fsMod.setDoc(fsMod.doc(db, "whitelist", emailKey), entry);
+        } else {
+          state.whitelist.push(entry);
+          saveLocalWhitelist();
+        }
+        input.value = "";
+        showToast(`Correo ${emailKey} acreditado.`);
+      } catch (err) {
+        showToast("No se pudo acreditar el correo.", "error");
+      }
+    });
+
+    // =========================================================================
+    // 10. EXPORTAR / IMPORTAR BACKUP JSON + FILTROS + VISOR RESPONSIVE
+    // =========================================================================
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const backup = {
+        exportedAt: new Date().toISOString(),
+        app: "DevVault Webs",
+        projects: state.projects
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `repositorio-maquetaciones-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Copia de seguridad JSON descargada.");
+    });
+
+    document.getElementById("btnImportJson").addEventListener("click", () => {
+      if (!canEditProjects()) return;
+      document.getElementById("importJsonInput").click();
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const incoming = Array.isArray(parsed) ? parsed : Array.isArray(parsed.projects) ? parsed.projects : null;
+
+        if (!incoming) {
+          showToast("El archivo JSON no contiene una lista válida de proyectos.", "error");
+          return;
+        }
+
+        let importedCount = 0;
+        for (const item of incoming) {
+          if (!item.title || !item.liveUrl) continue;
+          const cleanItem = {
+            title: String(item.title).trim(),
+            client: String(item.client || "").trim(),
+            category: normalizeCategoryKey(item.category),
+            liveUrl: normalizeUrl(item.liveUrl),
+            designUrl: normalizeUrl(item.designUrl || ""),
+            imageUrl: normalizeUrl(item.imageUrl || ""),
+            tags: Array.isArray(item.tags) ? item.tags : [],
+            notes: String(item.notes || ""),
+            favorite: Boolean(item.favorite),
+            createdAt: item.createdAt || Date.now(),
+            updatedAt: Date.now(),
+            authorEmail: state.currentUserEmail
+          };
+
+          if (state.mode === "cloud") {
+            const { db, fsMod } = state.fb;
+            await fsMod.addDoc(fsMod.collection(db, "projects"), cleanItem);
+          } else {
+            state.projects.unshift({ id: "imp_" + Date.now() + "_" + importedCount, ...cleanItem });
+          }
+          importedCount++;
+        }
+
+        if (state.mode === "local") saveLocalProjects();
+        showToast(`${importedCount} maquetación(es) importadas con éxito.`);
+      } catch (err) {
+        showToast("Error leyendo el archivo JSON.", "error");
+      } finally {
+        e.target.value = "";
+      }
+    });
+
+    // Búsqueda, ordenación y cambio de vista
+    document.getElementById("btnToggleFavorites").addEventListener("click", () => {
+      state.onlyFavorites = !state.onlyFavorites;
+      renderRepositoryContent();
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const btnClearSearch = document.getElementById("btnClearSearch");
+
+    searchInput.addEventListener("input", () => {
+      state.searchQuery = searchInput.value;
+      btnClearSearch.classList.toggle("hidden", !state.searchQuery);
+      renderFilteredProjects();
+    });
+
+    btnClearSearch.addEventListener("click", () => {
+      state.searchQuery = "";
+      searchInput.value = "";
+      btnClearSearch.classList.add("hidden");
+      renderFilteredProjects();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sortBy = e.target.value;
+      renderFilteredProjects();
+    });
+
+    document.getElementById("btnViewGrid").addEventListener("click", () => {
+      state.viewMode = "grid";
+      document.getElementById("btnViewGrid").classList.add("active");
+      document.getElementById("btnViewList").classList.remove("active");
+      renderFilteredProjects();
+    });
+
+    document.getElementById("btnViewList").addEventListener("click", () => {
+      state.viewMode = "list";
+      document.getElementById("btnViewList").classList.add("active");
+      document.getElementById("btnViewGrid").classList.remove("active");
+      renderFilteredProjects();
+    });
+
+    // Visor Responsive
+    function openPreviewModal(project) {
+      document.getElementById("previewTitle").textContent = project.title;
+      document.getElementById("previewUrlText").textContent = project.liveUrl;
+      document.getElementById("previewExternalLink").href = project.liveUrl;
+      document.getElementById("previewIframe").src = project.liveUrl;
+      setViewportSize("desktop");
+      document.getElementById("previewModal").classList.remove("hidden");
+    }
+
+    function setViewportSize(vp) {
+      document.getElementById("iframeShell").className = `iframe-shell vp-${vp}`;
+      document.querySelectorAll(".viewport-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-vp") === vp);
+      });
+    }
+
+    document.querySelectorAll(".viewport-btn").forEach((b) => {
+      b.addEventListener("click", () => setViewportSize(b.getAttribute("data-vp")));
+    });
+
+    document.getElementById("btnClosePreview").addEventListener("click", () => {
+      document.getElementById("previewIframe").src = "about:blank";
+      document.getElementById("previewModal").classList.add("hidden");
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("projectModal").classList.add("hidden");
+        document.getElementById("accessModal").classList.add("hidden");
+        document.getElementById("deleteModal").classList.add("hidden");
+        document.getElementById("firebaseSetupModal").classList.add("hidden");
+        if (!document.getElementById("previewModal").classList.contains("hidden")) {
+          document.getElementById("previewIframe").src = "about:blank";
+          document.getElementById("previewModal").classList.add("hidden");
+        }
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", bootstrapApp);
+  </script>
+</body>
+</html>
