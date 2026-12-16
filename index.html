@@ -539,6 +539,121 @@
       color: #34d399;
     }
 
+    /* Ámbito hotelero (Individual / Cadena) y bloque de hoteles de cadena */
+    .scope-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .wp-elementor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.67rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+    .chain-hotels-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .chain-hotel-row {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .chain-hotel-row:last-child {
+      margin-bottom: 0;
+    }
+    .chain-links-card {
+      margin-top: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border-subtle);
+    }
+    .chain-links-header {
+      font-size: 0.66rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .chain-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chain-hotel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.69rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      transition: all var(--transition);
+    }
+    .chain-hotel-pill:hover {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: rgba(99, 102, 241, 0.45);
+      color: #ffffff;
+    }
+
+    /* Bloque de capturas de pantalla */
+    .screenshot-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+    .screenshot-preview-thumb {
+      margin-top: 10px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      max-height: 150px;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .screenshot-preview-thumb img {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+    .capture-guide {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
     /* =========================================================
        TARJETAS DE DIVISIONES Y BARRA DE FILTROS
        ========================================================= */
@@ -1340,6 +1455,24 @@
       .login-layout.with-assistant {
         grid-template-columns: 1fr;
       }
+      .header-inner {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      .header-left {
+        flex: 1 1 240px;
+      }
+      .header-actions {
+        flex: 1 1 auto;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .user-meta {
+        padding-left: 8px;
+        gap: 6px;
+      }
       .user-meta-text {
         display: none;
       }
@@ -1352,9 +1485,42 @@
       .cat-selector-grid {
         grid-template-columns: 1fr;
       }
-      .header-subtitle,
-      .hide-sm {
+      .chain-hotel-row {
+        grid-template-columns: 1fr auto;
+      }
+      .chain-hotel-row .chain-url-input {
+        grid-column: 1 / -1;
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .header-left {
+        flex: none;
+        width: 100%;
+      }
+      .header-subtitle {
         display: none;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-top: 6px;
+        border-top: 1px solid var(--border-subtle);
+      }
+      .header-actions .btn {
+        padding: 7px 10px;
+        font-size: 0.76rem;
+        gap: 5px;
+      }
+      .user-meta {
+        margin-left: auto;
+        padding-left: 8px;
+        gap: 6px;
       }
       .list-row {
         flex-direction: column;
@@ -1521,18 +1687,18 @@
           <!-- Exportar / Importar Backup JSON -->
           <button type="button" id="btnExportJson" class="btn btn-secondary" title="Exportar copia de seguridad en JSON">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span class="hide-sm">Exportar</span>
+            <span>Exportar</span>
           </button>
 
           <button type="button" id="btnImportJson" class="btn btn-secondary" title="Importar proyectos desde archivo JSON">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span class="hide-sm">Importar</span>
+            <span>Importar</span>
           </button>
 
           <!-- Botón Accesos (Solo visible para Administradores) -->
           <button type="button" id="btnOpenAccessModal" class="btn btn-secondary" title="Gestionar correos acreditados">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span class="hide-sm">Accesos</span>
+            <span>Accesos</span>
             <span id="whitelistCountChip" class="count-chip">1</span>
           </button>
 
@@ -1573,7 +1739,7 @@
         <div class="toolbar-bottom">
           <div class="search-wrapper">
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="searchInput" class="input-field" placeholder="Buscar por nombre, cliente, URL, tecnologías (HTML5, Tailwind, WordPress, GSAP...) o notas..." />
+            <input type="text" id="searchInput" class="input-field" placeholder="Buscar por título, hotel o cadena, URL o notas..." />
             <button type="button" id="btnClearSearch" class="clear-search-btn hidden" title="Limpiar búsqueda">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
@@ -1611,7 +1777,10 @@
   <div id="projectModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="projectModalTitle">Añadir Maquetación</h2>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 id="projectModalTitle">Añadir Maquetación</h2>
+          <span class="wp-elementor-pill">WordPress · Elementor</span>
+        </div>
         <button type="button" id="btnCloseProjectModal" class="btn-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -1620,12 +1789,12 @@
       <form id="projectForm" class="modal-body">
         <div class="form-grid-2 form-group">
           <div>
-            <label class="field-label" for="projTitle">Título de la web / maquetación *</label>
-            <input type="text" id="projTitle" class="input-field" placeholder="Ej: Landing Hotel Boutique" required />
+            <label class="field-label" for="projTitle">Título de la maqueta *</label>
+            <input type="text" id="projTitle" class="input-field" placeholder="Ej: Resort Costa Brava o Grupo Solis" required />
           </div>
           <div>
-            <label class="field-label" for="projClient">Cliente o Referencia de proyecto</label>
-            <input type="text" id="projClient" class="input-field" placeholder="Ej: Mirai / Cliente Interno / Práctica" />
+            <label class="field-label" for="projClient">Referencia / Marca / Encargo</label>
+            <input type="text" id="projClient" class="input-field" placeholder="Ej: Temporada 2026 / Cliente Directo" />
           </div>
         </div>
 
@@ -1634,35 +1803,64 @@
           <div id="modalCategorySelector" class="cat-selector-grid"></div>
         </div>
 
+        <!-- Selector Hotel individual vs Cadena hotelera -->
+        <div class="form-group">
+          <label class="field-label">Tipo de proyecto hotelero *</label>
+          <div class="segmented-switch" style="margin-bottom: 0;">
+            <button type="button" id="btnScopeIndividual" class="active">Hotel individual</button>
+            <button type="button" id="btnScopeChain">Cadena hotelera</button>
+          </div>
+
+          <div id="chainHotelsSection" class="chain-hotels-box hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <span style="font-size:0.75rem;font-weight:600;color:#e2e8f0;">Hoteles individuales de la cadena</span>
+              <button type="button" id="btnAddChainHotel" class="btn btn-secondary" style="padding:5px 10px;font-size:0.74rem;">
+                + Añadir hotel de la cadena
+              </button>
+            </div>
+            <div id="chainHotelsList"></div>
+          </div>
+        </div>
+
         <div class="form-grid-2 form-group">
           <div>
-            <label class="field-label" for="projLiveUrl">URL Desplegada (Producción / Demo) *</label>
-            <input type="text" id="projLiveUrl" class="input-field mono" placeholder="https://mi-proyecto.vercel.app" required />
+            <label class="field-label" id="projLiveUrlLabel" for="projLiveUrl">URL Desplegada (Web / Cadena) *</label>
+            <input type="text" id="projLiveUrl" class="input-field mono" placeholder="https://mi-hotel.vercel.app" required />
           </div>
           <div>
-            <label class="field-label" for="projDesignUrl">URL Figma o Repositorio GitHub</label>
+            <label class="field-label" for="projDesignUrl">URL Figma / Referencia / Staging</label>
             <input type="text" id="projDesignUrl" class="input-field mono" placeholder="https://figma.com/file/... (opcional)" />
           </div>
         </div>
 
+        <!-- Captura de pantalla: URL o archivo comprimido + guía de captura -->
         <div class="form-group">
-          <label class="field-label" for="projImageUrl">URL Captura de pantalla (opcional)</label>
-          <input type="text" id="projImageUrl" class="input-field" placeholder="Si lo dejas vacío se genera una ventana de navegador CSS automática" />
-        </div>
+          <label class="field-label" for="projImageUrl">Captura de pantalla de la maqueta</label>
+          <div class="screenshot-box">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input type="text" id="projImageUrl" class="input-field" style="flex:1;min-width:200px;" placeholder="Pega aquí la URL de una imagen (.png, .jpg, .webp) o sube un archivo" />
+              <label for="projScreenshotFile" class="btn btn-secondary" style="padding:9px 12px;font-size:0.76rem;cursor:pointer;">
+                Subir imagen
+              </label>
+              <button type="button" id="btnClearScreenshot" class="btn btn-secondary" style="padding:9px 11px;font-size:0.76rem;">
+                Quitar
+              </button>
+            </div>
+            <input type="file" id="projScreenshotFile" accept="image/*" class="hidden" />
 
-        <div class="form-group">
-          <label class="field-label" for="projTagInput">Stack tecnológico / Etiquetas</label>
-          <div style="display: flex; gap: 8px;">
-            <input type="text" id="projTagInput" class="input-field" placeholder="Escribe tecnología y pulsa Añadir o Enter..." />
-            <button type="button" id="btnAddTag" class="btn btn-secondary">Añadir</button>
+            <div id="screenshotPreviewWrap" class="screenshot-preview-thumb hidden">
+              <img id="screenshotPreviewImg" alt="Vista previa de la captura" />
+            </div>
+
+            <div class="capture-guide">
+              <strong style="color:#e2e8f0;">¿Cómo incluir una captura?</strong> Al ser una web estática sin servidor propio de imágenes, puedes: (1) subir un archivo desde tu PC (se redimensiona y comprime automáticamente para mantener ligera la base de datos), o (2) pegar la URL directa de una captura. Tip: en Chrome/Edge abre DevTools (<code class="mono">Ctrl+Shift+I</code> / <code class="mono">Cmd+Option+I</code>) &rarr; <code class="mono">Ctrl+Shift+P</code> / <code class="mono">Cmd+Shift+P</code> &rarr; escribe <em>"Capture screenshot"</em>. Si no indicas ninguna, se mostrará automáticamente una portada estilo navegador.
+            </div>
           </div>
-          <div id="selectedTagsContainer" class="selected-tags-list"></div>
-          <div id="suggestedTagsContainer" class="suggested-row"></div>
         </div>
 
         <div class="form-group">
-          <label class="field-label" for="projNotes">Notas de la maquetación</label>
-          <textarea id="projNotes" rows="3" class="input-field" style="resize: vertical;" placeholder="Detalles de maquetación, animaciones, estructura responsive o notas de entrega..."></textarea>
+          <label class="field-label" for="projNotes">Notas de la maquetación (Elementor / WordPress)</label>
+          <textarea id="projNotes" rows="3" class="input-field" style="resize: vertical;" placeholder="Widgets de Elementor, plantillas de tema, motor de reservas o notas de entrega..."></textarea>
         </div>
 
         <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #cbd5e1; cursor: pointer; user-select: none;">
@@ -1757,9 +1955,10 @@
        ========================================================= -->
   <div id="previewModal" class="preview-fullscreen hidden">
     <div class="preview-topbar">
-      <div style="min-width: 0;">
+      <div style="min-width: 0;flex:1;">
         <h3 id="previewTitle" style="font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></h3>
         <p id="previewUrlText" class="mono" style="font-size: 0.7rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></p>
+        <div id="previewChainSwitcher" class="chain-pills-wrap hidden" style="margin-top:6px;"></div>
       </div>
 
       <div class="viewport-switcher">
@@ -1768,7 +1967,7 @@
         <button type="button" class="viewport-btn" data-vp="mobile">Móvil (390px)</button>
       </div>
 
-      <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="display: flex; align-items: center; gap: 8px;flex-wrap:wrap;">
         <a id="previewExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 7px 13px; font-size: 0.78rem;">
           <span>Abrir en pestaña nueva</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -1814,12 +2013,12 @@
     // Pega aquí las credenciales de tu Web App de Firebase antes de subir a GitHub:
     // =========================================================================
     const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCaJgIYkAxdV2xhAxTUEB02aqIwp1c_YrE",
-      authDomain: "repositorio-webs.firebaseapp.com",
-      projectId: "repositorio-webs",
-      storageBucket: "repositorio-webs.firebasestorage.app",
-      messagingSenderId: "29171446973",
-      appId: "1:29171446973:web:8caa79fca4c5da431073d4"
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
     };
 
     // Claves de almacenamiento local para modo Demo / Pre-despliegue
@@ -1865,25 +2064,30 @@
         id: "demo_1",
         title: "Hotel Boutique & Spa Mirador",
         client: "Premium Now Showcase",
+        hotelScope: "individual",
+        chainHotels: [],
         category: "premium_now",
         liveUrl: "https://example.com",
         designUrl: "https://github.com",
         imageUrl: "",
-        tags: ["HTML5", "CSS3", "JavaScript", "GSAP"],
-        notes: "Motor de reservas integrado en cabecera, transiciones suaves y optimización Core Web Vitals.",
+        notes: "Maquetado en WordPress + Elementor con motor de reservas en cabecera y optimización responsive.",
         favorite: true,
         createdAt: Date.now() - 86400000 * 2
       },
       {
         id: "demo_2",
-        title: "Clon Landing Linear App Dark",
+        title: "Clon Grupo Hotelero Horizon",
         client: "Benchmark UI",
+        hotelScope: "chain",
+        chainHotels: [
+          { name: "Horizon Madrid", url: "https://example.com" },
+          { name: "Horizon Valencia", url: "https://example.org" }
+        ],
         category: "clonaciones",
         liveUrl: "https://www.wikipedia.org",
         designUrl: "https://github.com",
         imageUrl: "",
-        tags: ["HTML5", "Tailwind", "JavaScript"],
-        notes: "Clonación pixel-perfect de iluminaciones radiales, bordes translúcidos y bento grid responsive.",
+        notes: "Clonación de arquitectura multidestino en WordPress + Elementor para cadena con varios hoteles.",
         favorite: false,
         createdAt: Date.now() - 86400000 * 6
       },
@@ -1891,12 +2095,13 @@
         id: "demo_3",
         title: "Portal Corporativo Estudio Arquitectura",
         client: "Entrega desde Figma",
+        hotelScope: "individual",
+        chainHotels: [],
         category: "diseno",
         liveUrl: "https://example.org",
         designUrl: "https://figma.com",
         imageUrl: "",
-        tags: ["HTML5", "CSS3", "Figma", "Responsive"],
-        notes: "Maquetado fiel a partir de diseño en Figma (desktop 1440px, tablet 768px y móvil 390px).",
+        notes: "Maquetado pixel-perfect desde Figma en WordPress + Elementor (desktop, tablet y móvil).",
         favorite: true,
         createdAt: Date.now() - 86400000 * 1
       }
@@ -1924,7 +2129,8 @@
 
       editingId: null,
       modalCategory: "premium_now",
-      modalTags: [],
+      modalHotelScope: "individual", // 'individual' | 'chain'
+      modalChainHotels: [], // [{ name, url }]
       deletingProject: null
     };
 
@@ -1947,7 +2153,22 @@
     function normalizeUrl(raw) {
       const trimmed = (raw || "").trim();
       if (!trimmed) return "";
+      if (/^data:image\//i.test(trimmed)) return trimmed;
       return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    }
+
+    function normalizeHotelScope(scope) {
+      return scope === "chain" ? "chain" : "individual";
+    }
+
+    function sanitizeChainHotels(list) {
+      if (!Array.isArray(list)) return [];
+      return list
+        .map((item) => ({
+          name: String(item?.name || "").trim(),
+          url: normalizeUrl(item?.url || "")
+        }))
+        .filter((item) => item.name || item.url);
     }
 
     function normalizeCategoryKey(cat) {
@@ -2126,7 +2347,9 @@
         state.projects = snap.docs.map((d) => ({
           id: d.id,
           ...d.data(),
-          category: normalizeCategoryKey(d.data().category)
+          category: normalizeCategoryKey(d.data().category),
+          hotelScope: normalizeHotelScope(d.data().hotelScope),
+          chainHotels: sanitizeChainHotels(d.data().chainHotels)
         }));
         renderRepositoryContent();
       });
@@ -2163,7 +2386,9 @@
         if (rawProj) {
           state.projects = JSON.parse(rawProj).map((p) => ({
             ...p,
-            category: normalizeCategoryKey(p.category)
+            category: normalizeCategoryKey(p.category),
+            hotelScope: normalizeHotelScope(p.hotelScope),
+            chainHotels: sanitizeChainHotels(p.chainHotels)
           }));
         } else {
           state.projects = [...DEMO_SAMPLE_PROJECTS];
@@ -2583,8 +2808,11 @@
         const inClient = (p.client || "").toLowerCase().includes(q);
         const inUrl = (p.liveUrl || "").toLowerCase().includes(q);
         const inNotes = (p.notes || "").toLowerCase().includes(q);
-        const inTags = Array.isArray(p.tags) && p.tags.some((t) => t.toLowerCase().includes(q));
-        return inTitle || inClient || inUrl || inNotes || inTags;
+        const inScope = (p.hotelScope === "chain" ? "cadena hotelera" : "hotel individual").includes(q);
+        const inChain = Array.isArray(p.chainHotels) && p.chainHotels.some(
+          (h) => (h.name || "").toLowerCase().includes(q) || (h.url || "").toLowerCase().includes(q)
+        );
+        return inTitle || inClient || inUrl || inNotes || inScope || inChain;
       });
 
       filtered.sort((a, b) => {
@@ -2648,7 +2876,12 @@
     function renderCardHtml(p, editable) {
       const cat = getCategoryMeta(p.category);
       const domain = (p.liveUrl || "").replace(/^https?:\/\//i, "");
-      const tags = Array.isArray(p.tags) ? p.tags : [];
+      const isChain = normalizeHotelScope(p.hotelScope) === "chain";
+      const chainHotels = sanitizeChainHotels(p.chainHotels);
+      const scopeLabel = isChain ? "Cadena hotelera" : "Hotel individual";
+      const subLabel = isChain
+        ? `${scopeLabel} (${chainHotels.length} ${chainHotels.length === 1 ? "hotel" : "hoteles"}) · WordPress + Elementor`
+        : `${scopeLabel} · WordPress + Elementor`;
 
       const mockupCover = `
         <div class="browser-fallback ${cat.gradClass}">
@@ -2658,7 +2891,7 @@
           </div>
           <div class="fallback-title-box">
             <strong>${escapeHtml(p.title)}</strong>
-            <span class="mono">${escapeHtml(tags.slice(0, 3).join(" • ") || cat.label)}</span>
+            <span class="mono">${escapeHtml(subLabel)}</span>
           </div>
         </div>
       `;
@@ -2670,6 +2903,20 @@
              <div class="fallback-title-box"><strong>${escapeHtml(p.title)}</strong></div>
            </div>`
         : mockupCover;
+
+      const chainHtml = isChain && chainHotels.length > 0 ? `
+        <div class="chain-links-card">
+          <div class="chain-links-header">Hoteles de la cadena (${chainHotels.length})</div>
+          <div class="chain-pills-wrap">
+            ${chainHotels.map((h, idx) => `
+              <button type="button" class="chain-hotel-pill" data-action="preview-chain" data-id="${escapeHtml(p.id)}" data-idx="${idx}" title="Previsualizar ${escapeHtml(h.name || "Hotel")} en el visor">
+                <span>${escapeHtml(h.name || `Hotel ${idx + 1}`)}</span>
+                <span>↗</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      ` : "";
 
       return `
         <article class="project-card">
@@ -2686,6 +2933,10 @@
           </div>
 
           <div class="card-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="scope-badge">${escapeHtml(scopeLabel)}</span>
+              <span class="wp-elementor-pill">WP · Elementor</span>
+            </div>
             ${p.client ? `<span class="client-ref">${escapeHtml(p.client)}</span>` : ""}
             <h3 class="card-title">${escapeHtml(p.title)}</h3>
             <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="card-url mono">
@@ -2698,11 +2949,9 @@
               : `<p class="card-notes empty">Sin notas adicionales.</p>`
             }
 
-            <div class="tags-wrap">
-              ${tags.map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join("")}
-            </div>
+            ${chainHtml}
 
-            <div class="card-footer">
+            <div class="card-footer" style="margin-top:auto;">
               <div class="card-footer-left">
                 <button type="button" class="btn-preview-sm" data-action="preview" data-id="${escapeHtml(p.id)}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -2712,7 +2961,7 @@
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
                 ${p.designUrl ? `
-                  <a href="${escapeHtml(p.designUrl)}" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Abrir Figma / Repositorio">
+                  <a href="${escapeHtml(p.designUrl)}" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Abrir Figma / Referencia">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
                   </a>
                 ` : ""}
@@ -2736,7 +2985,9 @@
 
     function renderListRowHtml(p, editable) {
       const cat = getCategoryMeta(p.category);
-      const tags = Array.isArray(p.tags) ? p.tags : [];
+      const isChain = normalizeHotelScope(p.hotelScope) === "chain";
+      const chainHotels = sanitizeChainHotels(p.chainHotels);
+      const scopeLabel = isChain ? `Cadena (${chainHotels.length} hoteles)` : "Hotel individual";
 
       return `
         <div class="list-row">
@@ -2750,16 +3001,27 @@
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
                 <strong style="font-size:0.95rem;">${escapeHtml(p.title)}</strong>
                 <span class="badge ${cat.badgeClass}">${escapeHtml(cat.label)}</span>
+                <span class="scope-badge">${escapeHtml(scopeLabel)}</span>
+                <span class="wp-elementor-pill">WP · Elementor</span>
                 ${p.client ? `<span style="font-size:0.72rem;color:var(--text-muted);">• ${escapeHtml(p.client)}</span>` : ""}
               </div>
               <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="card-url mono" style="margin-bottom:5px;">
                 <span>${escapeHtml(p.liveUrl)}</span>
               </a>
-              ${tags.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;">${tags.map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
+              ${isChain && chainHotels.length ? `
+                <div class="chain-pills-wrap" style="margin-top:4px;">
+                  ${chainHotels.map((h, idx) => `
+                    <button type="button" class="chain-hotel-pill" data-action="preview-chain" data-id="${escapeHtml(p.id)}" data-idx="${idx}">
+                      <span>${escapeHtml(h.name || `Hotel ${idx + 1}`)}</span>
+                      <span>↗</span>
+                    </button>
+                  `).join("")}
+                </div>
+              ` : ""}
             </div>
           </div>
 
-          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;">
             <button type="button" class="btn-preview-sm" data-action="preview" data-id="${escapeHtml(p.id)}">Previsualizar</button>
             <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:6px 12px;font-size:0.75rem;">Abrir</a>
             ${editable ? `
@@ -2784,7 +3046,11 @@
           if (!project) return;
 
           if (action === "preview") openPreviewModal(project);
-          else if (action === "edit") openProjectModal(project);
+          else if (action === "preview-chain") {
+            const idx = Number(btn.getAttribute("data-idx") || 0);
+            const targetHotel = sanitizeChainHotels(project.chainHotels)[idx];
+            openPreviewModal(project, targetHotel?.url || project.liveUrl);
+          } else if (action === "edit") openProjectModal(project);
           else if (action === "delete") openDeleteModal(project);
           else if (action === "fav") await toggleFavoriteProject(project);
         });
@@ -2825,7 +3091,6 @@
       document.getElementById("projImageUrl").value = project?.imageUrl || "";
       document.getElementById("projNotes").value = project?.notes || "";
       document.getElementById("projFavorite").checked = Boolean(project?.favorite);
-      document.getElementById("projTagInput").value = "";
 
       state.modalCategory = project
         ? normalizeCategoryKey(project.category)
@@ -2833,10 +3098,14 @@
         ? state.activeTab
         : "premium_now";
 
-      state.modalTags = Array.isArray(project?.tags) ? [...project.tags] : [];
+      state.modalHotelScope = project ? normalizeHotelScope(project.hotelScope) : "individual";
+      state.modalChainHotels = project && sanitizeChainHotels(project.chainHotels).length > 0
+        ? sanitizeChainHotels(project.chainHotels)
+        : [{ name: "", url: "" }];
 
       renderModalCategorySelector();
-      renderModalTagsUI();
+      renderHotelScopeUI();
+      updateScreenshotPreview(project?.imageUrl || "");
       document.getElementById("projectModal").classList.remove("hidden");
     }
 
@@ -2856,49 +3125,141 @@
       });
     }
 
-    function renderModalTagsUI() {
-      const sel = document.getElementById("selectedTagsContainer");
-      sel.innerHTML = state.modalTags.map((t) => `
-        <span class="editable-tag">
-          <span>${escapeHtml(t)}</span>
-          <button type="button" data-rmtag="${escapeHtml(t)}" style="font-weight:700;">×</button>
-        </span>
+    function renderHotelScopeUI() {
+      const btnInd = document.getElementById("btnScopeIndividual");
+      const btnChain = document.getElementById("btnScopeChain");
+      const chainSec = document.getElementById("chainHotelsSection");
+      const urlLabel = document.getElementById("projLiveUrlLabel");
+
+      if (state.modalHotelScope === "chain") {
+        btnChain.classList.add("active");
+        btnInd.classList.remove("active");
+        chainSec.classList.remove("hidden");
+        urlLabel.textContent = "URL Principal de la Cadena *";
+        renderChainHotelsInputs();
+      } else {
+        btnInd.classList.add("active");
+        btnChain.classList.remove("active");
+        chainSec.classList.add("hidden");
+        urlLabel.textContent = "URL Desplegada (Hotel individual) *";
+      }
+    }
+
+    function renderChainHotelsInputs() {
+      const listEl = document.getElementById("chainHotelsList");
+      if (!state.modalChainHotels.length) {
+        state.modalChainHotels = [{ name: "", url: "" }];
+      }
+
+      listEl.innerHTML = state.modalChainHotels.map((item, idx) => `
+        <div class="chain-hotel-row" data-idx="${idx}">
+          <input type="text" class="input-field chain-name-input" placeholder="Nombre del hotel (ej. Hotel Sol Mar)" value="${escapeHtml(item.name)}" />
+          <input type="text" class="input-field mono chain-url-input" placeholder="https://hotel-sol-mar.ejemplo.com" value="${escapeHtml(item.url)}" />
+          <button type="button" class="btn-icon danger chain-rm-btn" title="Quitar hotel">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
       `).join("");
 
-      sel.querySelectorAll("[data-rmtag]").forEach((b) => {
-        b.addEventListener("click", () => {
-          const target = b.getAttribute("data-rmtag");
-          state.modalTags = state.modalTags.filter((x) => x !== target);
-          renderModalTagsUI();
+      listEl.querySelectorAll(".chain-hotel-row").forEach((row) => {
+        const idx = Number(row.getAttribute("data-idx"));
+        const nameInp = row.querySelector(".chain-name-input");
+        const urlInp = row.querySelector(".chain-url-input");
+        const rmBtn = row.querySelector(".chain-rm-btn");
+
+        nameInp.addEventListener("input", () => {
+          state.modalChainHotels[idx].name = nameInp.value;
+        });
+        urlInp.addEventListener("input", () => {
+          state.modalChainHotels[idx].url = urlInp.value;
+        });
+        rmBtn.addEventListener("click", () => {
+          state.modalChainHotels.splice(idx, 1);
+          renderChainHotelsInputs();
         });
       });
-
-      const sug = document.getElementById("suggestedTagsContainer");
-      const avail = SUGGESTED_TECHS.filter((t) => !state.modalTags.includes(t)).slice(0, 9);
-      sug.innerHTML = `<span style="font-size:0.68rem;color:var(--text-muted);">Rápidas:</span>` +
-        avail.map((t) => `<button type="button" class="suggest-chip" data-addtag="${escapeHtml(t)}">+ ${escapeHtml(t)}</button>`).join("");
-
-      sug.querySelectorAll("[data-addtag]").forEach((b) => {
-        b.addEventListener("click", () => pushModalTag(b.getAttribute("data-addtag")));
-      });
     }
 
-    function pushModalTag(raw) {
-      const clean = (raw || "").trim();
-      if (!clean) return;
-      if (!state.modalTags.includes(clean)) state.modalTags.push(clean);
-      document.getElementById("projTagInput").value = "";
-      renderModalTagsUI();
-    }
-
-    document.getElementById("btnAddTag").addEventListener("click", () => {
-      pushModalTag(document.getElementById("projTagInput").value);
+    document.getElementById("btnScopeIndividual").addEventListener("click", () => {
+      state.modalHotelScope = "individual";
+      renderHotelScopeUI();
     });
-    document.getElementById("projTagInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        pushModalTag(e.target.value);
+
+    document.getElementById("btnScopeChain").addEventListener("click", () => {
+      state.modalHotelScope = "chain";
+      renderHotelScopeUI();
+    });
+
+    document.getElementById("btnAddChainHotel").addEventListener("click", () => {
+      state.modalChainHotels.push({ name: "", url: "" });
+      renderChainHotelsInputs();
+    });
+
+    // Captura de pantalla: URL manual o archivo comprimido a Data URL ligero
+    function updateScreenshotPreview(src) {
+      const wrap = document.getElementById("screenshotPreviewWrap");
+      const img = document.getElementById("screenshotPreviewImg");
+      const clean = (src || "").trim();
+      if (!clean) {
+        wrap.classList.add("hidden");
+        img.removeAttribute("src");
+        return;
       }
+      img.src = clean;
+      wrap.classList.remove("hidden");
+    }
+
+    document.getElementById("projImageUrl").addEventListener("input", (e) => {
+      updateScreenshotPreview(e.target.value);
+    });
+
+    document.getElementById("btnClearScreenshot").addEventListener("click", () => {
+      document.getElementById("projImageUrl").value = "";
+      document.getElementById("projScreenshotFile").value = "";
+      updateScreenshotPreview("");
+    });
+
+    document.getElementById("projScreenshotFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Selecciona un archivo de imagen válido.", "error");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const rawImg = new Image();
+        rawImg.onload = () => {
+          // Redimensionar máx. 960px de ancho y comprimir en JPEG 0.72 para mantener ligero el documento
+          const maxW = 960;
+          let w = rawImg.width;
+          let h = rawImg.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(rawImg, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+
+          if (compressedDataUrl.length > 780000) {
+            showToast("La captura sigue siendo muy pesada; usa una URL externa de imagen.", "error");
+            return;
+          }
+
+          document.getElementById("projImageUrl").value = compressedDataUrl;
+          updateScreenshotPreview(compressedDataUrl);
+          showToast("Captura optimizada y cargada.");
+        };
+        rawImg.onerror = () => showToast("No se pudo leer la imagen seleccionada.", "error");
+        rawImg.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
     });
 
     document.getElementById("btnOpenNewProject").addEventListener("click", () => openProjectModal());
@@ -2920,19 +3281,19 @@
         return;
       }
 
-      const pendingTag = document.getElementById("projTagInput").value.trim();
-      if (pendingTag && !state.modalTags.includes(pendingTag)) {
-        state.modalTags.push(pendingTag);
-      }
+      const chainHotelsClean = state.modalHotelScope === "chain"
+        ? sanitizeChainHotels(state.modalChainHotels)
+        : [];
 
       const payload = {
         title,
         client: document.getElementById("projClient").value.trim(),
         category: state.modalCategory,
+        hotelScope: state.modalHotelScope,
+        chainHotels: chainHotelsClean,
         liveUrl: normalizeUrl(liveUrl),
         designUrl: normalizeUrl(document.getElementById("projDesignUrl").value),
         imageUrl: normalizeUrl(document.getElementById("projImageUrl").value),
-        tags: state.modalTags,
         notes: document.getElementById("projNotes").value.trim(),
         favorite: document.getElementById("projFavorite").checked,
         updatedAt: Date.now(),
@@ -3177,10 +3538,11 @@
             title: String(item.title).trim(),
             client: String(item.client || "").trim(),
             category: normalizeCategoryKey(item.category),
+            hotelScope: normalizeHotelScope(item.hotelScope),
+            chainHotels: sanitizeChainHotels(item.chainHotels),
             liveUrl: normalizeUrl(item.liveUrl),
             designUrl: normalizeUrl(item.designUrl || ""),
             imageUrl: normalizeUrl(item.imageUrl || ""),
-            tags: Array.isArray(item.tags) ? item.tags : [],
             notes: String(item.notes || ""),
             favorite: Boolean(item.favorite),
             createdAt: item.createdAt || Date.now(),
@@ -3248,11 +3610,45 @@
     });
 
     // Visor Responsive
-    function openPreviewModal(project) {
+    function applyPreviewUrl(url) {
+      const clean = normalizeUrl(url);
+      document.getElementById("previewUrlText").textContent = clean;
+      document.getElementById("previewExternalLink").href = clean;
+      document.getElementById("previewIframe").src = clean;
+
+      document.querySelectorAll("#previewChainSwitcher .chain-hotel-pill").forEach((btn) => {
+        const isCurrent = btn.getAttribute("data-url") === clean;
+        btn.style.background = isCurrent ? "var(--accent-indigo)" : "";
+        btn.style.borderColor = isCurrent ? "var(--accent-indigo)" : "";
+        btn.style.color = isCurrent ? "#ffffff" : "";
+      });
+    }
+
+    function openPreviewModal(project, initialUrl = null) {
       document.getElementById("previewTitle").textContent = project.title;
-      document.getElementById("previewUrlText").textContent = project.liveUrl;
-      document.getElementById("previewExternalLink").href = project.liveUrl;
-      document.getElementById("previewIframe").src = project.liveUrl;
+      const switcher = document.getElementById("previewChainSwitcher");
+      const chainHotels = sanitizeChainHotels(project.chainHotels);
+
+      if (normalizeHotelScope(project.hotelScope) === "chain" && chainHotels.length > 0) {
+        const allTargets = [
+          { name: "Principal (Cadena)", url: project.liveUrl },
+          ...chainHotels.map((h, i) => ({ name: h.name || `Hotel ${i + 1}`, url: h.url }))
+        ].filter((x) => x.url);
+
+        switcher.innerHTML = allTargets.map((t) => `
+          <button type="button" class="chain-hotel-pill" data-url="${escapeHtml(t.url)}">${escapeHtml(t.name)}</button>
+        `).join("");
+        switcher.classList.remove("hidden");
+
+        switcher.querySelectorAll(".chain-hotel-pill").forEach((btn) => {
+          btn.addEventListener("click", () => applyPreviewUrl(btn.getAttribute("data-url")));
+        });
+      } else {
+        switcher.innerHTML = "";
+        switcher.classList.add("hidden");
+      }
+
+      applyPreviewUrl(initialUrl || project.liveUrl);
       setViewportSize("desktop");
       document.getElementById("previewModal").classList.remove("hidden");
     }
