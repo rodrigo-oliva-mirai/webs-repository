@@ -1115,24 +1115,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .btn-preview-sm {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: var(--radius-sm);
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: rgba(99, 102, 241, 0.16);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.32);
-      transition: all var(--transition);
-    }
-    .btn-preview-sm:hover {
-      background: rgba(99, 102, 241, 0.28);
-      color: #ffffff;
+      flex-wrap: wrap;
     }
 
     /* Vista Lista */
@@ -1336,83 +1319,6 @@
     }
     .whitelist-item:last-child {
       border-bottom: none;
-    }
-
-    /* Visor Responsive Fullscreen */
-    .preview-fullscreen {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(2, 6, 23, 0.94);
-      backdrop-filter: blur(12px);
-      display: flex;
-      flex-direction: column;
-      padding: 14px;
-    }
-    .preview-topbar {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .viewport-switcher {
-      display: flex;
-      gap: 4px;
-      padding: 4px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-    }
-    .viewport-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: all var(--transition);
-    }
-    .viewport-btn.active {
-      background: var(--accent-indigo);
-      color: #ffffff;
-    }
-    .preview-stage {
-      flex: 1;
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      border-top: none;
-      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .iframe-shell {
-      height: 100%;
-      width: 100%;
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid #334155;
-      box-shadow: var(--shadow-lg);
-      transition: max-width 0.32s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .iframe-shell.vp-desktop { max-width: 100%; }
-    .iframe-shell.vp-tablet  { max-width: 768px; }
-    .iframe-shell.vp-mobile  { max-width: 390px; }
-    .iframe-shell iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
     }
 
     /* Toast */
@@ -1951,45 +1857,7 @@
   </div>
 
   <!-- =========================================================
-       MODAL 4: VISOR RESPONSIVE INTEGRADO
-       ========================================================= -->
-  <div id="previewModal" class="preview-fullscreen hidden">
-    <div class="preview-topbar">
-      <div style="min-width: 0;flex:1;">
-        <h3 id="previewTitle" style="font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></h3>
-        <p id="previewUrlText" class="mono" style="font-size: 0.7rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></p>
-        <div id="previewChainSwitcher" class="chain-pills-wrap hidden" style="margin-top:6px;"></div>
-      </div>
-
-      <div class="viewport-switcher">
-        <button type="button" class="viewport-btn active" data-vp="desktop">Escritorio (100%)</button>
-        <button type="button" class="viewport-btn" data-vp="tablet">Tablet (768px)</button>
-        <button type="button" class="viewport-btn" data-vp="mobile">Móvil (390px)</button>
-      </div>
-
-      <div style="display: flex; align-items: center; gap: 8px;flex-wrap:wrap;">
-        <a id="previewExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 7px 13px; font-size: 0.78rem;">
-          <span>Abrir en pestaña nueva</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
-        <button type="button" id="btnClosePreview" class="btn-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="preview-stage">
-      <div id="iframeShell" class="iframe-shell vp-desktop">
-        <iframe id="previewIframe" title="Visor Responsive" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-      </div>
-      <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 8px; text-align: center;">
-        Si el sitio externo bloquea iframes mediante cabeceras <code>X-Frame-Options</code>, pulsa <strong>"Abrir en pestaña nueva"</strong>.
-      </p>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 5: CONFIRMAR ELIMINACIÓN
+       MODAL 4: CONFIRMAR ELIMINACIÓN
        ========================================================= -->
   <div id="deleteModal" class="modal-backdrop hidden">
     <div class="modal-box sm" style="padding: 24px;">
@@ -2909,10 +2777,10 @@
           <div class="chain-links-header">Hoteles de la cadena (${chainHotels.length})</div>
           <div class="chain-pills-wrap">
             ${chainHotels.map((h, idx) => `
-              <button type="button" class="chain-hotel-pill" data-action="preview-chain" data-id="${escapeHtml(p.id)}" data-idx="${idx}" title="Previsualizar ${escapeHtml(h.name || "Hotel")} en el visor">
+              <a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="chain-hotel-pill" title="Abrir ${escapeHtml(h.name || `Hotel ${idx + 1}`)} en una pestaña nueva">
                 <span>${escapeHtml(h.name || `Hotel ${idx + 1}`)}</span>
                 <span>↗</span>
-              </button>
+              </a>
             `).join("")}
           </div>
         </div>
@@ -2953,12 +2821,9 @@
 
             <div class="card-footer" style="margin-top:auto;">
               <div class="card-footer-left">
-                <button type="button" class="btn-preview-sm" data-action="preview" data-id="${escapeHtml(p.id)}">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                  <span>Previsualizar</span>
-                </button>
-                <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Abrir URL desplegada">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 6px 12px; font-size: 0.75rem;">
+                  <span>Abrir web</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
                 ${p.designUrl ? `
                   <a href="${escapeHtml(p.designUrl)}" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Abrir Figma / Referencia">
@@ -3011,10 +2876,10 @@
               ${isChain && chainHotels.length ? `
                 <div class="chain-pills-wrap" style="margin-top:4px;">
                   ${chainHotels.map((h, idx) => `
-                    <button type="button" class="chain-hotel-pill" data-action="preview-chain" data-id="${escapeHtml(p.id)}" data-idx="${idx}">
+                    <a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="chain-hotel-pill">
                       <span>${escapeHtml(h.name || `Hotel ${idx + 1}`)}</span>
                       <span>↗</span>
-                    </button>
+                    </a>
                   `).join("")}
                 </div>
               ` : ""}
@@ -3022,8 +2887,10 @@
           </div>
 
           <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;">
-            <button type="button" class="btn-preview-sm" data-action="preview" data-id="${escapeHtml(p.id)}">Previsualizar</button>
-            <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:6px 12px;font-size:0.75rem;">Abrir</a>
+            <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:6px 12px;font-size:0.75rem;">
+              <span>Abrir web</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
             ${editable ? `
               <button type="button" class="btn-icon" data-action="edit" data-id="${escapeHtml(p.id)}" title="Editar">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -3045,12 +2912,7 @@
           const project = state.projects.find((p) => p.id === id);
           if (!project) return;
 
-          if (action === "preview") openPreviewModal(project);
-          else if (action === "preview-chain") {
-            const idx = Number(btn.getAttribute("data-idx") || 0);
-            const targetHotel = sanitizeChainHotels(project.chainHotels)[idx];
-            openPreviewModal(project, targetHotel?.url || project.liveUrl);
-          } else if (action === "edit") openProjectModal(project);
+          if (action === "edit") openProjectModal(project);
           else if (action === "delete") openDeleteModal(project);
           else if (action === "fav") await toggleFavoriteProject(project);
         });
@@ -3609,76 +3471,12 @@
       renderFilteredProjects();
     });
 
-    // Visor Responsive
-    function applyPreviewUrl(url) {
-      const clean = normalizeUrl(url);
-      document.getElementById("previewUrlText").textContent = clean;
-      document.getElementById("previewExternalLink").href = clean;
-      document.getElementById("previewIframe").src = clean;
-
-      document.querySelectorAll("#previewChainSwitcher .chain-hotel-pill").forEach((btn) => {
-        const isCurrent = btn.getAttribute("data-url") === clean;
-        btn.style.background = isCurrent ? "var(--accent-indigo)" : "";
-        btn.style.borderColor = isCurrent ? "var(--accent-indigo)" : "";
-        btn.style.color = isCurrent ? "#ffffff" : "";
-      });
-    }
-
-    function openPreviewModal(project, initialUrl = null) {
-      document.getElementById("previewTitle").textContent = project.title;
-      const switcher = document.getElementById("previewChainSwitcher");
-      const chainHotels = sanitizeChainHotels(project.chainHotels);
-
-      if (normalizeHotelScope(project.hotelScope) === "chain" && chainHotels.length > 0) {
-        const allTargets = [
-          { name: "Principal (Cadena)", url: project.liveUrl },
-          ...chainHotels.map((h, i) => ({ name: h.name || `Hotel ${i + 1}`, url: h.url }))
-        ].filter((x) => x.url);
-
-        switcher.innerHTML = allTargets.map((t) => `
-          <button type="button" class="chain-hotel-pill" data-url="${escapeHtml(t.url)}">${escapeHtml(t.name)}</button>
-        `).join("");
-        switcher.classList.remove("hidden");
-
-        switcher.querySelectorAll(".chain-hotel-pill").forEach((btn) => {
-          btn.addEventListener("click", () => applyPreviewUrl(btn.getAttribute("data-url")));
-        });
-      } else {
-        switcher.innerHTML = "";
-        switcher.classList.add("hidden");
-      }
-
-      applyPreviewUrl(initialUrl || project.liveUrl);
-      setViewportSize("desktop");
-      document.getElementById("previewModal").classList.remove("hidden");
-    }
-
-    function setViewportSize(vp) {
-      document.getElementById("iframeShell").className = `iframe-shell vp-${vp}`;
-      document.querySelectorAll(".viewport-btn").forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-vp") === vp);
-      });
-    }
-
-    document.querySelectorAll(".viewport-btn").forEach((b) => {
-      b.addEventListener("click", () => setViewportSize(b.getAttribute("data-vp")));
-    });
-
-    document.getElementById("btnClosePreview").addEventListener("click", () => {
-      document.getElementById("previewIframe").src = "about:blank";
-      document.getElementById("previewModal").classList.add("hidden");
-    });
-
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         document.getElementById("projectModal").classList.add("hidden");
         document.getElementById("accessModal").classList.add("hidden");
         document.getElementById("deleteModal").classList.add("hidden");
         document.getElementById("firebaseSetupModal").classList.add("hidden");
-        if (!document.getElementById("previewModal").classList.contains("hidden")) {
-          document.getElementById("previewIframe").src = "about:blank";
-          document.getElementById("previewModal").classList.add("hidden");
-        }
       }
     });
 
