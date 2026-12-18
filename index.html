@@ -1710,6 +1710,22 @@
           <input type="text" id="projJiraUrl" class="input-field mono" placeholder="https://tu-equipo.atlassian.net/browse/WEB-123 (opcional)" />
         </div>
 
+        <div class="form-grid-2 form-group">
+          <div>
+            <label class="field-label" for="projDriveUrl">Repositorio de contenidos (Drive)</label>
+            <input type="text" id="projDriveUrl" class="input-field mono" placeholder="https://drive.google.com/drive/folders/... (opcional)" />
+          </div>
+          <div>
+            <label class="field-label" for="projTempUrl">URL temporal (2026.elementor.mirai.com)</label>
+            <input type="text" id="projTempUrl" class="input-field mono" placeholder="https://hotel.2026.elementor.mirai.com (opcional)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="projImagesFolderUrl">Carpeta de imágenes</label>
+          <input type="text" id="projImagesFolderUrl" class="input-field mono" placeholder="https://drive.google.com/... o enlace a carpeta de imágenes (opcional)" />
+        </div>
+
         <!-- Captura de pantalla: URL o archivo comprimido + guía de captura -->
         <div class="form-group">
           <label class="field-label" for="projImageUrl">Captura de pantalla de la maqueta</label>
@@ -2017,6 +2033,13 @@
         .filter((item) => item.name || item.url);
     }
 
+    function normalizeProjectExtraLinks(raw) {
+      const driveUrl = normalizeUrl(raw?.driveUrl || raw?.contentUrl || "");
+      const tempUrl = normalizeUrl(raw?.tempUrl || "");
+      const imagesFolderUrl = normalizeUrl(raw?.imagesFolderUrl || "");
+      return { driveUrl, tempUrl, imagesFolderUrl };
+    }
+
     function normalizeCategoryKey(cat) {
       if (cat === "premium_now" || cat === "Premium Now") return "premium_now";
       if (cat === "clonaciones" || cat === "Clonaciones") return "clonaciones";
@@ -2193,6 +2216,7 @@
         state.projects = snap.docs.map((d) => ({
           id: d.id,
           ...d.data(),
+          ...normalizeProjectExtraLinks(d.data()),
           category: normalizeCategoryKey(d.data().category),
           hotelScope: normalizeHotelScope(d.data().hotelScope),
           chainHotels: sanitizeChainHotels(d.data().chainHotels)
@@ -2232,6 +2256,7 @@
         if (rawProj) {
           state.projects = JSON.parse(rawProj).map((p) => ({
             ...p,
+            ...normalizeProjectExtraLinks(p),
             category: normalizeCategoryKey(p.category),
             hotelScope: normalizeHotelScope(p.hotelScope),
             chainHotels: sanitizeChainHotels(p.chainHotels)
@@ -2642,13 +2667,16 @@
         const inTitle = (p.title || "").toLowerCase().includes(q);
         const inClient = (p.client || "").toLowerCase().includes(q);
         const inJira = (p.jiraUrl || "").toLowerCase().includes(q);
+        const inDrive = (p.driveUrl || p.contentUrl || "").toLowerCase().includes(q);
+        const inTemp = (p.tempUrl || "").toLowerCase().includes(q);
+        const inImagesFolder = (p.imagesFolderUrl || "").toLowerCase().includes(q);
         const inUrl = (p.liveUrl || "").toLowerCase().includes(q);
         const inNotes = (p.notes || "").toLowerCase().includes(q);
         const inScope = (p.hotelScope === "chain" ? "cadena hotelera" : "hotel individual").includes(q);
         const inChain = Array.isArray(p.chainHotels) && p.chainHotels.some(
           (h) => (h.name || "").toLowerCase().includes(q) || (h.url || "").toLowerCase().includes(q)
         );
-        return inTitle || inClient || inJira || inUrl || inNotes || inScope || inChain;
+        return inTitle || inClient || inJira || inDrive || inTemp || inImagesFolder || inUrl || inNotes || inScope || inChain;
       });
 
       filtered.sort((a, b) => {
@@ -2754,6 +2782,18 @@
         </div>
       ` : "";
 
+      const extraLinks = normalizeProjectExtraLinks(p);
+      const extraLinksHtml = (extraLinks.driveUrl || extraLinks.tempUrl || extraLinks.imagesFolderUrl) ? `
+        <div class="chain-links-card" style="margin-top:0;margin-bottom:12px;">
+          <div class="chain-links-header">Enlaces de trabajo</div>
+          <div class="chain-pills-wrap">
+            ${extraLinks.driveUrl ? `<a href="${escapeHtml(extraLinks.driveUrl)}" target="_blank" rel="noopener noreferrer" class="chain-hotel-pill" title="Abrir repositorio de contenidos en Drive"><span>Drive contenidos</span><span>↗</span></a>` : ""}
+            ${extraLinks.tempUrl ? `<a href="${escapeHtml(extraLinks.tempUrl)}" target="_blank" rel="noopener noreferrer" class="chain-hotel-pill" title="Abrir URL temporal en 2026.elementor.mirai.com"><span>URL temporal Mirai</span><span>↗</span></a>` : ""}
+            ${extraLinks.imagesFolderUrl ? `<a href="${escapeHtml(extraLinks.imagesFolderUrl)}" target="_blank" rel="noopener noreferrer" class="chain-hotel-pill" title="Abrir carpeta de imágenes"><span>Carpeta imágenes</span><span>↗</span></a>` : ""}
+          </div>
+        </div>
+      ` : "";
+
       return `
         <article class="project-card">
           <div class="card-cover">
@@ -2785,6 +2825,7 @@
               : `<p class="card-notes empty">Sin notas adicionales.</p>`
             }
 
+            ${extraLinksHtml}
             ${chainHtml}
 
             <div class="card-footer" style="margin-top:auto;">
@@ -2827,6 +2868,7 @@
       const isChain = normalizeHotelScope(p.hotelScope) === "chain";
       const chainHotels = sanitizeChainHotels(p.chainHotels);
       const scopeLabel = isChain ? `Cadena (${chainHotels.length} hoteles)` : "Hotel individual";
+      const extraLinks = normalizeProjectExtraLinks(p);
 
       return `
         <div class="list-row">
@@ -2847,6 +2889,13 @@
               <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="card-url mono" style="margin-bottom:5px;">
                 <span>${escapeHtml(p.liveUrl)}</span>
               </a>
+              ${(extraLinks.driveUrl || extraLinks.tempUrl || extraLinks.imagesFolderUrl) ? `
+                <div class="chain-pills-wrap" style="margin-top:4px;">
+                  ${extraLinks.driveUrl ? `<a href="${escapeHtml(extraLinks.driveUrl)}" target="_blank" rel="noopener noreferrer" class="chain-hotel-pill"><span>Drive contenidos</span><span>↗</span></a>` : ""}
+                  ${extraLinks.tempUrl ? `<a href="${escapeHtml(extraLinks.tempUrl)}" target="_blank" rel="noopener noreferrer" class="chain-hotel-pill"><span>URL temporal Mirai</span><span>↗</span></a>` : ""}
+                  ${extraLinks.imagesFolderUrl ? `<a href="${escapeHtml(extraLinks.imagesFolderUrl)}" target="_blank" rel="noopener noreferrer" class="chain-hotel-pill"><span>Carpeta imágenes</span><span>↗</span></a>` : ""}
+                </div>
+              ` : ""}
               ${isChain && chainHotels.length ? `
                 <div class="chain-pills-wrap" style="margin-top:4px;">
                   ${chainHotels.map((h, idx) => `
@@ -2931,6 +2980,10 @@
       document.getElementById("projLiveUrl").value = project?.liveUrl || "";
       document.getElementById("projDesignUrl").value = project?.designUrl || "";
       document.getElementById("projJiraUrl").value = project?.jiraUrl || "";
+      const extraLinks = normalizeProjectExtraLinks(project);
+      document.getElementById("projDriveUrl").value = extraLinks.driveUrl;
+      document.getElementById("projTempUrl").value = extraLinks.tempUrl;
+      document.getElementById("projImagesFolderUrl").value = extraLinks.imagesFolderUrl;
       document.getElementById("projImageUrl").value = project?.imageUrl || "";
       document.getElementById("projNotes").value = project?.notes || "";
       document.getElementById("projFavorite").checked = Boolean(project?.favorite);
@@ -3136,6 +3189,27 @@
         return;
       }
 
+      const rawDrive = document.getElementById("projDriveUrl").value.trim();
+      const cleanDriveUrl = normalizeUrl(rawDrive);
+      if (rawDrive && !cleanDriveUrl) {
+        showToast("El enlace del repositorio de contenidos (Drive) no tiene un formato válido.", "error");
+        return;
+      }
+
+      const rawTemp = document.getElementById("projTempUrl").value.trim();
+      const cleanTempUrl = normalizeUrl(rawTemp);
+      if (rawTemp && !cleanTempUrl) {
+        showToast("La URL temporal (2026.elementor.mirai.com) no tiene un formato válido.", "error");
+        return;
+      }
+
+      const rawImagesFolder = document.getElementById("projImagesFolderUrl").value.trim();
+      const cleanImagesFolderUrl = normalizeUrl(rawImagesFolder);
+      if (rawImagesFolder && !cleanImagesFolderUrl) {
+        showToast("El enlace de la carpeta de imágenes no tiene un formato válido.", "error");
+        return;
+      }
+
       const chainHotelsClean = state.modalHotelScope === "chain"
         ? sanitizeChainHotels(state.modalChainHotels)
         : [];
@@ -3149,6 +3223,9 @@
         liveUrl: cleanLiveUrl,
         designUrl: normalizeUrl(document.getElementById("projDesignUrl").value),
         jiraUrl: cleanJiraUrl,
+        driveUrl: cleanDriveUrl,
+        tempUrl: cleanTempUrl,
+        imagesFolderUrl: cleanImagesFolderUrl,
         imageUrl: normalizeUrl(document.getElementById("projImageUrl").value),
         notes: document.getElementById("projNotes").value.trim(),
         favorite: document.getElementById("projFavorite").checked,
@@ -3389,6 +3466,7 @@
         let importedCount = 0;
         for (const item of incoming) {
           if (!item.title || !item.liveUrl) continue;
+          const extraLinks = normalizeProjectExtraLinks(item);
           const cleanItem = {
             title: String(item.title).trim(),
             client: String(item.client || "").trim(),
@@ -3398,6 +3476,9 @@
             liveUrl: normalizeUrl(item.liveUrl),
             designUrl: normalizeUrl(item.designUrl || ""),
             jiraUrl: normalizeUrl(item.jiraUrl || ""),
+            driveUrl: extraLinks.driveUrl,
+            tempUrl: extraLinks.tempUrl,
+            imagesFolderUrl: extraLinks.imagesFolderUrl,
             imageUrl: normalizeUrl(item.imageUrl || ""),
             notes: String(item.notes || ""),
             favorite: Boolean(item.favorite),
